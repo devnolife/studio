@@ -35,6 +35,37 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
+/* Light sections (white background) — reskin glass + grid for dark-on-light */
+.sec-light {
+  background-color: #fff;
+  color: #0b1e4b;
+}
+.sec-light .glass {
+  background: rgba(11, 30, 75, 0.03);
+  border-color: rgba(11, 30, 75, 0.1);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.sec-light .glass-strong {
+  background: #fff;
+  border-color: rgba(11, 30, 75, 0.1);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 18px 50px -16px rgba(11, 30, 75, 0.16);
+}
+.sec-light .glass:hover,
+.sec-light .glass-strong:hover {
+  background: rgba(11, 30, 75, 0.06) !important;
+}
+.grid-overlay-light {
+  background-image:
+    linear-gradient(rgba(11, 30, 75, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 30, 75, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 35%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(70% 60% at 50% 35%, #000 0%, transparent 75%);
+}
+
 /* Navbar scroll state */
 #navbar {
   transition:

@@ -20,14 +20,14 @@ export default async function RecentlyShipped() {
   if (!repos.length) return null;
 
   return (
-    <section id="updates" className="px-6 py-24 md:py-32">
+    <section id="updates" className="px-6 py-24 sec-light md:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
-          <p className="mb-3 text-[11px] font-bold tracking-[0.3em] uppercase text-mogoYellow reveal">
-            Fresh from GitHub
+          <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-mogoBlue reveal">
+            {"// fresh from github"}
           </p>
           <h2 className="text-4xl font-black reveal font-display md:text-5xl">Recently shipped</h2>
-          <p className="max-w-xl mx-auto mt-6 text-sm reveal text-white/75" data-delay="1">
+          <p className="max-w-xl mx-auto mt-6 text-sm reveal text-ink/70" data-delay="1">
             Auto-updated straight from github.com/devnolife — these are the latest repositories we
             pushed, refreshed every day.
           </p>
@@ -44,29 +44,29 @@ export default async function RecentlyShipped() {
               {...(i > 0 ? { "data-delay": String(Math.min(i, 3)) } : {})}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-sm font-bold text-white/90">{r.name}</span>
-                <span className="text-mogoYellow" aria-hidden="true">
+                <span className="font-mono text-sm font-bold text-ink/90">{r.name}</span>
+                <span className="text-mogoBlue" aria-hidden="true">
                   ↗
                 </span>
               </div>
-              <p className="flex-1 mt-3 text-sm leading-relaxed text-white/70 line-clamp-3">
+              <p className="flex-1 mt-3 text-sm leading-relaxed text-ink/70 line-clamp-3">
                 {r.description ?? (
-                  <span className="italic text-white/40">
+                  <span className="italic text-ink/40">
                     {r.language ? `${r.language} project` : "Repository"} · see it on GitHub
                   </span>
                 )}
               </p>
-              <div className="flex items-center justify-between mt-6 text-[11px] font-semibold text-white/55">
+              <div className="flex items-center justify-between mt-6 text-[11px] font-semibold text-ink/55">
                 <span className="flex items-center gap-2">
                   {r.language ? (
                     <>
                       <span
-                        className={`w-2.5 h-2.5 rounded-full ${LANG_COLOR[r.language] ?? "bg-white/40"}`}
+                        className={`w-2.5 h-2.5 rounded-full ${LANG_COLOR[r.language] ?? "bg-ink/40"}`}
                       ></span>
                       {r.language}
                     </>
                   ) : (
-                    <span className="text-white/40">—</span>
+                    <span className="text-ink/40">—</span>
                   )}
                 </span>
                 <span className="flex items-center gap-3">

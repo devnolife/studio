@@ -136,8 +136,8 @@ export default function Results() {
       <div className="mx-auto max-w-7xl">
         {/* Stats band */}
         <div className="text-center">
-          <p className="mb-3 text-[11px] font-bold tracking-[0.3em] uppercase text-mogoBlue reveal">
-            By the numbers
+          <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-mogoBlue reveal">
+            {"// by the numbers"}
           </p>
           <h2 className="text-3xl font-black reveal font-display md:text-5xl">
             Built by shipping daily
@@ -149,8 +149,8 @@ export default function Results() {
 
         {/* Flagship projects */}
         <div className="mt-24 text-center">
-          <p className="mb-3 text-[11px] font-bold tracking-[0.3em] uppercase text-mogoBlue reveal">
-            Selected work
+          <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-mogoBlue reveal">
+            {"// selected work"}
           </p>
           <h2 className="text-3xl font-black reveal font-display md:text-5xl">Flagship projects</h2>
         </div>

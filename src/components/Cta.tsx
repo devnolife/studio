@@ -1,9 +1,14 @@
+import Mascot from "./illustrations/Mascot";
+import CodeBackdrop from "./illustrations/CodeBackdrop";
+
 export default function Cta() {
   return (
     <section className="px-6 py-16 md:py-20">
       <div className="max-w-5xl mx-auto cta-glow rounded-[2rem] reveal">
-        <div className="px-8 py-16 text-center glass-strong rounded-[2rem] md:px-16">
-          <h2 className="max-w-2xl mx-auto text-4xl font-black font-display md:text-5xl">
+        <div className="relative px-8 py-16 overflow-hidden text-center glass-strong rounded-[2rem] md:px-16">
+          <CodeBackdrop />
+          <Mascot className="absolute hidden w-40 pointer-events-none md:block -bottom-4 -right-3 text-mogoYellow/25" />
+          <h2 className="relative max-w-2xl mx-auto text-4xl font-black font-display md:text-5xl">
             Ready to build something that lasts?
           </h2>
           <p className="max-w-xl mx-auto mt-5 text-sm text-white/80">

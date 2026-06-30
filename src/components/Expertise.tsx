@@ -1,150 +1,120 @@
-const tabs = [
-  { label: "Web", active: true },
-  { label: "AI & NLP", active: false },
-  { label: "Mobile", active: false },
-  { label: "Backend", active: false },
-  { label: "Database", active: false },
-];
+"use client";
+
+import { useState } from "react";
+
+type Tech = { name: string; short: string; bg: string; fg: string };
+
+const CATEGORIES: Record<string, Tech[]> = {
+  Web: [
+    { name: "TypeScript", short: "TS", bg: "#3178C6", fg: "#ffffff" },
+    { name: "JavaScript", short: "JS", bg: "#F7DF1E", fg: "#000000" },
+    { name: "React", short: "Re", bg: "#61DAFB", fg: "#000000" },
+    { name: "Next.js", short: "N", bg: "#000000", fg: "#ffffff" },
+    { name: "Tailwind", short: "TW", bg: "#06B6D4", fg: "#ffffff" },
+  ],
+  "AI & NLP": [
+    { name: "Python", short: "Py", bg: "#3776AB", fg: "#FFD43B" },
+    { name: "IndoBERT", short: "IB", bg: "#1E88E5", fg: "#ffffff" },
+    { name: "mT5", short: "mT5", bg: "#4285F4", fg: "#ffffff" },
+    { name: "OpenCV", short: "CV", bg: "#5C3EE8", fg: "#ffffff" },
+    { name: "LLM APIs", short: "AI", bg: "#10A37F", fg: "#ffffff" },
+  ],
+  Mobile: [
+    { name: "React Native", short: "RN", bg: "#61DAFB", fg: "#000000" },
+    { name: "Expo", short: "EX", bg: "#000000", fg: "#ffffff" },
+    { name: "NativeWind", short: "NW", bg: "#06B6D4", fg: "#ffffff" },
+    { name: "Android", short: "An", bg: "#3DDC84", fg: "#000000" },
+    { name: "Kotlin", short: "Kt", bg: "#7F52FF", fg: "#ffffff" },
+  ],
+  Backend: [
+    { name: "Node.js", short: "No", bg: "#5FA04E", fg: "#ffffff" },
+    { name: "NestJS", short: "Ne", bg: "#E0234E", fg: "#ffffff" },
+    { name: "Express", short: "Ex", bg: "#111827", fg: "#ffffff" },
+    { name: "Prisma", short: "Pr", bg: "#2D3748", fg: "#ffffff" },
+    { name: "Go", short: "Go", bg: "#00ADD8", fg: "#ffffff" },
+  ],
+  Database: [
+    { name: "PostgreSQL", short: "PG", bg: "#4169E1", fg: "#ffffff" },
+    { name: "Prisma", short: "Pr", bg: "#2D3748", fg: "#ffffff" },
+    { name: "Redis", short: "Rd", bg: "#DC382D", fg: "#ffffff" },
+    { name: "MongoDB", short: "Mo", bg: "#47A248", fg: "#ffffff" },
+    { name: "Qdrant", short: "Qd", bg: "#DC244C", fg: "#ffffff" },
+  ],
+};
+
+const TABS = Object.keys(CATEGORIES);
 
 export default function Expertise() {
+  const [active, setActive] = useState<string>("Web");
+  const tiles = CATEGORIES[active];
+
   return (
-    <section className="px-6 py-24 text-center md:py-28">
+    <section className="px-6 py-24 text-center sec-light md:py-28">
       <div className="mx-auto max-w-7xl">
         <h2 className="text-4xl font-black reveal font-display md:text-5xl">Engineering Expertise</h2>
-        <p className="max-w-xl mx-auto mt-5 text-sm reveal text-white/75" data-delay="1">
+        <p className="max-w-xl mx-auto mt-5 text-sm reveal text-ink/70" data-delay="1">
           Five-plus years building daily across the full stack — TypeScript and JavaScript at the
           core, React and Next.js on the front, Python for AI and vision.
         </p>
 
         {/* Tabs */}
         <div
-          className="flex flex-wrap justify-center gap-6 mt-10 mb-16 text-[10px] font-bold uppercase tracking-[0.2em] reveal"
+          className="flex flex-wrap justify-center gap-3 mt-10 mb-16 text-[10px] font-bold uppercase tracking-[0.2em] reveal"
           data-delay="1"
+          role="tablist"
+          aria-label="Technology categories"
         >
-          {tabs.map((tab) =>
-            tab.active ? (
-              <span
-                key={tab.label}
-                className="pb-1 text-white border-b-2 cursor-pointer border-mogoYellow"
+          {TABS.map((tab) => {
+            const isActive = tab === active;
+            return (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                {...{ "aria-selected": isActive }}
+                onClick={() => setActive(tab)}
+                className={`px-4 py-2 rounded-full transition-colors ${isActive
+                    ? "bg-mogoBlue text-white"
+                    : "text-ink/55 hover:text-ink hover:bg-ink/[0.06]"
+                  }`}
               >
-                {tab.label}
-              </span>
-            ) : (
-              <span
-                key={tab.label}
-                className="transition-colors cursor-pointer text-white/55 hover:text-white"
-              >
-                {tab.label}
-              </span>
-            ),
-          )}
+                {tab}
+              </button>
+            );
+          })}
         </div>
 
         {/* Tech tiles */}
-        <div className="grid max-w-4xl grid-cols-2 gap-5 mx-auto sm:grid-cols-3 lg:grid-cols-5">
-          <div className="flex flex-col items-center p-6 bg-white tech-tile rounded-2xl reveal">
-            <div className="w-12 h-12">
-              <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                <rect width="256" height="256" rx="28" fill="#3178C6" />
+        <div
+          className="grid max-w-4xl grid-cols-2 gap-5 mx-auto sm:grid-cols-3 lg:grid-cols-5"
+          role="tabpanel"
+        >
+          {tiles.map((t, i) => (
+            <div
+              key={t.name}
+              className="flex flex-col items-center p-6 bg-white border tech-tile rounded-2xl border-ink/10 shadow-soft reveal is-visible"
+              {...(i > 0 ? { "data-delay": String(Math.min(i, 4)) } : {})}
+            >
+              <svg viewBox="0 0 256 256" className="w-12 h-12" aria-hidden="true">
+                <rect width="256" height="256" rx="40" fill={t.bg} />
                 <text
                   x="128"
-                  y="182"
+                  y="128"
+                  dominantBaseline="central"
                   textAnchor="middle"
-                  fontFamily="Arial, Helvetica, sans-serif"
-                  fontWeight="700"
-                  fontSize="116"
-                  fill="#fff"
+                  fontFamily="var(--font-display), Arial, sans-serif"
+                  fontWeight="800"
+                  fontSize={t.short.length > 2 ? 96 : 120}
+                  fill={t.fg}
                 >
-                  TS
+                  {t.short}
                 </text>
               </svg>
+              <span className="mt-3 text-xs font-bold tracking-widest uppercase text-ink">
+                {t.name}
+              </span>
             </div>
-            <span className="mt-3 text-xs font-bold tracking-widest uppercase text-ink">TypeScript</span>
-          </div>
-
-          <div className="flex flex-col items-center p-6 bg-white tech-tile rounded-2xl reveal" data-delay="1">
-            <div className="w-12 h-12">
-              <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                <rect width="256" height="256" rx="28" fill="#F7DF1E" />
-                <text
-                  x="128"
-                  y="182"
-                  textAnchor="middle"
-                  fontFamily="Arial, Helvetica, sans-serif"
-                  fontWeight="700"
-                  fontSize="116"
-                  fill="#000"
-                >
-                  JS
-                </text>
-              </svg>
-            </div>
-            <span className="mt-3 text-xs font-bold tracking-widest uppercase text-ink">JavaScript</span>
-          </div>
-
-          <div className="flex flex-col items-center p-6 bg-white tech-tile rounded-2xl reveal" data-delay="2">
-            <div className="w-12 h-12 flex items-center justify-center text-[#61DAFB]">
-              <svg
-                viewBox="-11.5 -10.23 23 20.46"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-full h-full"
-              >
-                <circle r="2.05" fill="currentColor" />
-                <g stroke="currentColor" strokeWidth="1" fill="none">
-                  <ellipse rx="11" ry="4.2" />
-                  <ellipse rx="11" ry="4.2" transform="rotate(60)" />
-                  <ellipse rx="11" ry="4.2" transform="rotate(120)" />
-                </g>
-              </svg>
-            </div>
-            <span className="mt-3 text-xs font-bold tracking-widest uppercase text-ink">React</span>
-          </div>
-
-          <div className="flex flex-col items-center p-6 bg-white tech-tile rounded-2xl reveal" data-delay="3">
-            <div className="w-12 h-12">
-              <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                <circle cx="128" cy="128" r="128" fill="#000" />
-                <text
-                  x="128"
-                  y="176"
-                  textAnchor="middle"
-                  fontFamily="Arial, Helvetica, sans-serif"
-                  fontWeight="700"
-                  fontSize="128"
-                  fill="#fff"
-                >
-                  N
-                </text>
-              </svg>
-            </div>
-            <span className="mt-3 text-xs font-bold tracking-widest uppercase text-ink">Next.js</span>
-          </div>
-
-          <div className="flex flex-col items-center p-6 bg-white tech-tile rounded-2xl reveal" data-delay="4">
-            <div className="flex items-center justify-center w-12 h-12">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 255" className="w-full h-full">
-                <defs>
-                  <linearGradient id="py-a" x1="12.96%" y1="12.04%" x2="79.64%" y2="78.2%">
-                    <stop offset="0%" stopColor="#387EB8" />
-                    <stop offset="100%" stopColor="#366994" />
-                  </linearGradient>
-                  <linearGradient id="py-b" x1="19.13%" y1="20.58%" x2="90.74%" y2="88.43%">
-                    <stop offset="0%" stopColor="#FFE052" />
-                    <stop offset="100%" stopColor="#FFC331" />
-                  </linearGradient>
-                </defs>
-                <path
-                  fill="url(#py-a)"
-                  d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072zM92.802 19.66a11.12 11.12 0 0 1 11.13 11.13 11.12 11.12 0 0 1-11.13 11.13 11.12 11.12 0 0 1-11.13-11.13 11.12 11.12 0 0 1 11.13-11.13z"
-                />
-                <path
-                  fill="url(#py-b)"
-                  d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.128h-61.868v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.898 62.518 33.898zm34.114-19.586a11.12 11.12 0 0 1-11.13-11.13 11.12 11.12 0 0 1 11.13-11.131 11.12 11.12 0 0 1 11.13 11.13 11.12 11.12 0 0 1-11.13 11.13z"
-                />
-              </svg>
-            </div>
-            <span className="mt-3 text-xs font-bold tracking-widest uppercase text-ink">Python</span>
-          </div>
+          ))}
         </div>
       </div>
     </section>

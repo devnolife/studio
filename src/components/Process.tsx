@@ -1,3 +1,5 @@
+import CodeBackdrop from "./illustrations/CodeBackdrop";
+
 const loopPath =
   "M300,160 C270,90 230,60 180,60 C110,60 80,110 80,160 C80,210 110,260 180,260 C230,260 270,230 300,160 C330,90 370,60 420,60 C490,60 520,110 520,160 C520,210 490,260 420,260 C370,260 330,230 300,160 Z";
 
@@ -25,11 +27,12 @@ const mobileStages = [
 
 export default function Process() {
   return (
-    <section className="px-6 py-24 md:py-32">
+    <section className="relative px-6 py-24 overflow-hidden md:py-32">
+      <CodeBackdrop />
       <div className="max-w-5xl mx-auto">
         <div className="text-center">
-          <p className="mb-3 text-[11px] font-bold tracking-[0.3em] uppercase text-mogoYellow reveal">
-            How we work
+          <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-mogoYellow reveal">
+            {"// how we work"}
           </p>
           <h2 className="text-4xl font-black reveal font-display md:text-5xl">
             A continuous delivery loop

@@ -23,11 +23,11 @@ const faqs = [
 
 export default function Faq() {
   return (
-    <section className="px-6 py-24 md:py-28">
+    <section className="px-6 py-24 sec-light md:py-28">
       <div className="max-w-3xl mx-auto">
         <div className="text-center">
-          <p className="mb-3 text-[11px] font-bold tracking-[0.3em] uppercase text-mogoYellow reveal">
-            FAQ
+          <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-mogoBlue reveal">
+            {"// faq"}
           </p>
           <h2 className="text-4xl font-black reveal font-display md:text-5xl">Questions, answered</h2>
         </div>
@@ -42,7 +42,7 @@ export default function Faq() {
               <summary className="flex items-center justify-between gap-4">
                 <span className="text-base font-bold font-display">{faq.q}</span>
                 <svg
-                  className="w-5 h-5 shrink-0 chev text-mogoYellow"
+                  className="w-5 h-5 shrink-0 chev text-mogoBlue"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -53,7 +53,7 @@ export default function Faq() {
               </summary>
               <div className="faq__body">
                 <div className="faq__inner">
-                  <p className="pt-4 text-sm text-white/70">{faq.a}</p>
+                  <p className="pt-4 text-sm text-ink/70">{faq.a}</p>
                 </div>
               </div>
             </details>

@@ -1,16 +1,19 @@
+import CodeBackdrop from "./illustrations/CodeBackdrop";
+
 export default function Services() {
   return (
-    <section id="services" className="relative px-6 py-24 md:py-32">
+    <section id="services" className="relative px-6 py-24 sec-light md:py-32">
+      <CodeBackdrop tone="light" />
       <div className="mx-auto text-center max-w-7xl">
-        <p className="mb-3 text-[11px] font-bold tracking-[0.3em] uppercase text-mogoYellow reveal">
-          What we do
+        <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-mogoBlue reveal">
+          {"// what we do"}
         </p>
         <h2 className="text-4xl font-black reveal font-display md:text-6xl">
           Products We
           <br />
           Build
         </h2>
-        <p className="max-w-xl mx-auto mt-6 text-sm reveal text-white/80" data-delay="1">
+        <p className="max-w-xl mx-auto mt-6 text-sm reveal text-ink/70" data-delay="1">
           Six things we ship again and again — from full-stack web apps to AI tools — each one taken
           from idea to production and maintained for the long haul.
         </p>
@@ -18,7 +21,7 @@ export default function Services() {
         {/* Services grid (bento) */}
         <div className="grid max-w-5xl gap-5 mx-auto mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[210px]">
           {/* Featured card */}
-          <div className="flex flex-col justify-between p-8 text-left transition-all glass rounded-2xl hover:bg-white/[0.14] reveal lg:col-span-2 lg:row-span-2 bg-gradient-to-br from-white/[0.12] to-white/[0.03]">
+          <div className="flex flex-col justify-between p-8 text-left transition-all glass rounded-2xl hover:bg-white/[0.14] reveal lg:col-span-2 lg:row-span-2 bg-gradient-to-br from-mogoBlue/[0.06] to-transparent">
             <div>
               <div className="flex items-center justify-center w-12 h-12 mb-5 rounded-xl bg-mogoYellow text-ink">
                 <svg
@@ -36,16 +39,16 @@ export default function Services() {
                 </svg>
               </div>
               <h3 className="text-2xl font-black font-display">Full-Stack Web &amp; SaaS</h3>
-              <p className="max-w-sm mt-3 text-sm text-white/75">
+              <p className="max-w-sm mt-3 text-sm text-ink/70">
                 End-to-end web apps and multi-tenant SaaS — dashboards, auth, REST APIs, and
                 databases built on Next.js, React, Node, TypeScript, and Prisma.
               </p>
             </div>
             <div className="flex flex-wrap gap-2 mt-6">
-              <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-white/10">
+              <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-ink/[0.06]">
                 Next.js
               </span>
-              <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-white/10">
+              <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-ink/[0.06]">
                 Prisma
               </span>
               <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-mogoYellow text-ink">
@@ -69,7 +72,7 @@ export default function Services() {
               </svg>
             </div>
             <h3 className="text-lg font-bold font-display">AI &amp; NLP Solutions</h3>
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-2 text-sm text-ink/70">
               Summarization, paraphrasing, and semantic plagiarism detection — LLM-powered tools
               tuned for Bahasa Indonesia.
             </p>
@@ -89,7 +92,7 @@ export default function Services() {
               </svg>
             </div>
             <h3 className="text-lg font-bold font-display">OCR &amp; Document Automation</h3>
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-2 text-sm text-ink/70">
               Extract, parse, and generate documents at scale — turning paperwork into clean,
               structured data.
             </p>
@@ -109,7 +112,7 @@ export default function Services() {
               </svg>
             </div>
             <h3 className="text-lg font-bold font-display">WhatsApp API &amp; Bots</h3>
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-2 text-sm text-ink/70">
               Automated notifications, OTP delivery, and chatbots wired straight into your product.
             </p>
           </div>
@@ -125,7 +128,7 @@ export default function Services() {
               </svg>
             </div>
             <h3 className="text-lg font-bold font-display">Computer Vision &amp; Multimedia</h3>
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-2 text-sm text-ink/70">
               Image processing, segmentation, and face-swap pipelines built in Python with OpenCV.
             </p>
           </div>
@@ -145,7 +148,7 @@ export default function Services() {
               </svg>
             </div>
             <h3 className="text-lg font-bold font-display">Mobile Apps</h3>
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-2 text-sm text-ink/70">
               Cross-platform mobile apps built with React Native, Expo Router, and NativeWind.
             </p>
           </div>
@@ -155,7 +158,7 @@ export default function Services() {
         <div className="max-w-3xl mx-auto mt-16 reveal">
           <div className="p-8 md:p-10 glass-strong rounded-3xl">
             <h3 className="text-2xl font-bold font-display">We stay for the long haul</h3>
-            <p className="max-w-xl mx-auto mt-3 text-sm text-white/80">
+            <p className="max-w-xl mx-auto mt-3 text-sm text-ink/70">
               We don&apos;t disappear after launch. Most of our products have run 12–16 months in
               production — maintained, monitored, and improved release after release.
             </p>

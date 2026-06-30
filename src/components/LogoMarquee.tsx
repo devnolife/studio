@@ -13,9 +13,9 @@ const logos = [
 
 export default function LogoMarquee() {
   return (
-    <section className="py-12 md:py-16">
+    <section className="py-12 sec-light md:py-16">
       <div className="px-6 mx-auto max-w-7xl">
-        <p className="text-center text-[11px] font-bold tracking-[0.3em] uppercase text-white/50 reveal">
+        <p className="text-center text-[11px] font-bold tracking-[0.3em] uppercase text-ink/40 reveal">
           The stack we build on
         </p>
         <div className="mt-8 marquee [--duration:38s] [--gap:3.5rem]">
@@ -23,7 +23,7 @@ export default function LogoMarquee() {
             {logos.map((logo) => (
               <span
                 key={logo}
-                className="text-2xl font-black tracking-tight transition-colors font-display text-white/55 hover:text-white whitespace-nowrap"
+                className="text-2xl font-black tracking-tight transition-colors font-display text-ink/45 hover:text-mogoBlue whitespace-nowrap"
               >
                 {logo}
               </span>
@@ -33,7 +33,7 @@ export default function LogoMarquee() {
             {logos.map((logo) => (
               <span
                 key={logo}
-                className="text-2xl font-black tracking-tight font-display text-white/55 whitespace-nowrap"
+                className="text-2xl font-black tracking-tight font-display text-ink/45 whitespace-nowrap"
               >
                 {logo}
               </span>

@@ -15,6 +15,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
         glow: "0 24px 70px -18px rgba(0,0,0,0.5)",
@@ -31,11 +32,13 @@ const config: Config = {
           "50%": { transform: "translateY(-22px)" },
         },
         spinSlow: { to: { transform: "rotate(360deg)" } },
+        blink: { "0%,100%": { opacity: "1" }, "50%": { opacity: "0" } },
       },
       animation: {
         float: "float 5s ease-in-out infinite",
         floatSlow: "floatSlow 7s ease-in-out infinite",
         spinSlow: "spinSlow 26s linear infinite",
+        blink: "blink 1.1s step-end infinite",
       },
     },
   },

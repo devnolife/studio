@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Inter, Montserrat, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,6 +16,13 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "devnolife studio — Full-Stack & AI Software Studio",
   description:
@@ -28,8 +35,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${montserrat.variable}`}>
-      <body className="font-sans antialiased selection:bg-mogoYellow selection:text-ink">
+    <html
+      lang="en"
+      className={`${inter.variable} ${montserrat.variable} ${jetbrainsMono.variable}`}
+    >
+      <body
+        className="font-sans antialiased selection:bg-mogoYellow selection:text-ink"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

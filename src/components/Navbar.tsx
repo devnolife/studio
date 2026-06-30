@@ -24,14 +24,20 @@ export default function Navbar() {
   return (
     <nav
       id="navbar"
-      className={`fixed inset-x-0 top-0 z-50 px-6 py-5 md:px-10${scrolled ? " scrolled" : ""}`}
+      className={`fixed inset-x-0 top-0 z-50 px-6 py-5 md:px-10 transition-colors ${scrolled ? "scrolled text-white" : "text-ink"
+        }`}
     >
       <div className="flex items-center justify-between mx-auto max-w-7xl">
-        <a href="#top" className="flex items-center space-x-2" aria-label="devnolife studio home">
+        <a href="#top" className="flex items-center gap-1.5" aria-label="devnolife studio home">
           <span className="text-2xl font-black tracking-tighter font-display md:text-3xl">
             devnolife
           </span>
-          <span className="w-8 h-1 mt-1 rounded-full bg-mogoYellow"></span>
+          <span
+            className={`font-mono text-2xl font-black md:text-3xl animate-blink ${scrolled ? "text-mogoYellow" : "text-mogoBlue"
+              }`}
+          >
+            _
+          </span>
         </a>
 
         <div className="hidden space-x-10 text-xs font-bold tracking-widest uppercase md:flex">
@@ -59,15 +65,15 @@ export default function Navbar() {
           aria-label="Open menu"
           {...{ "aria-expanded": menuOpen }}
         >
-          <span className="block w-6 h-0.5 bg-white transition-transform"></span>
-          <span className="block w-6 h-0.5 bg-white transition-opacity"></span>
-          <span className="block w-6 h-0.5 bg-white transition-transform"></span>
+          <span className={`block w-6 h-0.5 transition-transform ${scrolled ? "bg-white" : "bg-ink"}`}></span>
+          <span className={`block w-6 h-0.5 transition-opacity ${scrolled ? "bg-white" : "bg-ink"}`}></span>
+          <span className={`block w-6 h-0.5 transition-transform ${scrolled ? "bg-white" : "bg-ink"}`}></span>
         </button>
       </div>
 
       {/* Mobile menu */}
       <div className={`${menuOpen ? "" : "hidden "}mt-4 md:hidden`}>
-        <div className="p-4 space-y-1 glass-strong rounded-2xl">
+        <div className="p-4 space-y-1 text-white bg-ink shadow-glow rounded-2xl">
           {navLinks.map((link) => (
             <a
               key={link.href}

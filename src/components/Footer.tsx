@@ -1,4 +1,5 @@
 import NewsletterForm from "./NewsletterForm";
+import Mascot from "./illustrations/Mascot";
 
 const footerCols = [
   { title: "Services", link: "What we build", href: "#services", nowrap: false, external: false },
@@ -34,7 +35,8 @@ export default function Footer() {
   return (
     <footer id="contact" className="pt-20 pb-10">
       <div className="max-w-6xl px-6 mx-auto">
-        <div className="flex flex-col items-center justify-between p-10 border glass md:p-14 rounded-3xl md:flex-row border-white/10 reveal">
+        <div className="relative flex flex-col items-center justify-between p-10 overflow-hidden border glass md:p-14 rounded-3xl md:flex-row border-white/10 reveal">
+          <Mascot className="absolute hidden w-32 pointer-events-none md:block top-4 right-6 text-mogoYellow/20" />
           {/* Logo card */}
           <div className="px-8 py-10 mb-10 bg-white shadow-lg rounded-2xl md:mb-0">
             <div className="text-4xl font-black tracking-tighter text-mogoBlue font-display">
