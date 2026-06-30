@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GALERI DEVNOLIFE — Museum Karya Andi Agung Dwi Arya</title>
+  <meta name="description" content="Museum digital karya Andi Agung Dwi Arya (devnolife). Koleksi 153 proyek: riset kecerdasan, visi & multimedia, aplikasi web, dan sistem." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'night-sky': '#1f1f29',
+            'rich-black': '#15151c',
+            'ink': '#0c0c11',
+            'cofounder-blue': '#0081c0',
+            'action-azure': '#41a1cf',
+            'brass': '#b8a06a',
+            'brass-light': '#d8c79a',
+            'canvas-white': '#ffffff',
+            'off-white': '#faf8f3',
+            'paper': '#f4f1ea',
+            'ash-gray': '#f9faf7',
+            'cool-gray': '#eceae3',
+            'steel-gray': '#dad7cd',
+            'dark-charcoal': '#171717',
+            'charcoal': '#2c2c2c',
+            'slate-gray': '#5a574f',
+            'medium-gray': '#8a857a',
+            'light-gray': '#b4b0a4',
+          },
+          fontFamily: {
+            'cinzel': ['"Cinzel"', 'serif'],
+            'display': ['"Playfair Display"', 'Georgia', 'serif'],
+            'serif': ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { --brass:#b8a06a; --ink:#0c0c11; }
+    html, body { background:#0c0c11; }
+    * { -webkit-font-smoothing: antialiased; }
+
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #f4f1ea; }
+    ::-webkit-scrollbar-thumb { background: #cfc9bb; border-radius: 0; }
+    ::-webkit-scrollbar-thumb:hover { background: #b8a06a; }
+    ::selection { background: #b8a06a; color: #0c0c11; }
+
+    /* Film grain / paper texture overlay */
+    .grain::before{
+      content:""; position:fixed; inset:0; z-index:9998; pointer-events:none;
+      opacity:.045; mix-blend-mode:multiply;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom cursor */
+    .cursor-dot{ position:fixed; top:0; left:0; width:8px; height:8px; border-radius:50%;
+      background:var(--brass); z-index:10000; pointer-events:none; transform:translate(-50%,-50%); }
+    .cursor-ring{ position:fixed; top:0; left:0; width:34px; height:34px; border:1px solid var(--brass);
+      border-radius:50%; z-index:10000; pointer-events:none; transform:translate(-50%,-50%);
+      transition:width .25s ease, height .25s ease, opacity .25s ease, background .25s ease; opacity:.6; }
+    .cursor-ring.grow{ width:60px; height:60px; opacity:1; background:rgba(184,160,106,.08); }
+    @media (max-width: 900px){ .cursor-dot,.cursor-ring{ display:none; } }
+
+    /* Reveal */
+    .reveal{ opacity:0; transform:translateY(26px); transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in{ opacity:1; transform:none; }
+
+    /* Marquee */
+    .marquee{ display:flex; width:max-content; animation:slide 38s linear infinite; }
+    @keyframes slide{ to{ transform:translateX(-50%); } }
+
+    /* Vertical institutional label */
+    .vlabel{ writing-mode:vertical-rl; text-orientation:mixed; }
+
+    /* Placard hover */
+    .placard{ transition:transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease, border-color .5s ease; }
+    .placard:hover{ transform:translateY(-6px); box-shadow:0 24px 60px -28px rgba(20,18,12,.55); border-color:#b8a06a; }
+    .placard:hover .frame-img{ transform:scale(1.06); filter:grayscale(0) contrast(1.05); }
+    .frame-img{ transition:transform 1.1s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+
+    /* Wing tab */
+    .wing-tab{ transition:color .3s, background .3s, border-color .3s; }
+    .wing-tab[data-active="true"]{ background:#1f1f29; color:#faf8f3; border-color:#1f1f29; }
+
+    /* Hairline frame corners */
+    .corners{ position:relative; }
+    .corners::before,.corners::after{ content:""; position:absolute; width:14px; height:14px; border-color:#b8a06a; }
+    .corners::before{ top:0; left:0; border-top:1px solid; border-left:1px solid; }
+    .corners::after{ bottom:0; right:0; border-bottom:1px solid; border-right:1px solid; }
+
+    .hero-title{ letter-spacing:.18em; }
+    @keyframes floaty{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(7px); } }
+    .scroll-cue{ animation:floaty 2.4s ease-in-out infinite; }
+
+    .underline-grow{ background-image:linear-gradient(#b8a06a,#b8a06a); background-size:0% 1px;
+      background-repeat:no-repeat; background-position:0 100%; transition:background-size .4s ease; }
+    .underline-grow:hover{ background-size:100% 1px; }
+  </style>
+</head>
+
+<body class="grain font-sans text-dark-charcoal bg-ink antialiased selection:bg-brass">
+
+  <div class="cursor-dot" id="cur-dot"></div>
+  <div class="cursor-ring" id="cur-ring"></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header id="topbar" class="fixed top-0 inset-x-0 z-[9000] transition-all duration-500 text-off-white">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+      <a href="#entrance" class="flex items-center gap-3 group">
+        <span class="font-cinzel font-700 tracking-[.32em] text-[13px] md:text-[15px]">GALERI&nbsp;DEVNOLIFE</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-9 text-[11px] tracking-[.22em] uppercase font-500">
+        <a href="#overview" class="underline-grow py-1">Koleksi</a>
+        <a href="#exhibits" class="underline-grow py-1">Pameran</a>
+        <a href="#galleries" class="underline-grow py-1">Galeri</a>
+        <a href="#curator" class="underline-grow py-1">Kurator</a>
+        <a href="#visit" class="underline-grow py-1">Kunjungi</a>
+      </nav>
+      <a href="https://github.com/devnolife" target="_blank" rel="noopener"
+         class="text-[10px] md:text-[11px] tracking-[.22em] uppercase border border-current/40 px-3 py-2 hover:bg-off-white hover:text-ink transition-colors">
+        239 Karya ↗
+      </a>
+    </div>
+    <div class="h-px w-full bg-current/15"></div>
+  </header>
+
+  <!-- ============ ENTRANCE / HERO ============ -->
+  <section id="entrance" class="relative w-full h-screen min-h-[640px] overflow-hidden bg-ink flex flex-col justify-between">
+    <div class="absolute inset-0 z-0">
+      <video id="hero-a" autoplay muted playsinline class="absolute inset-0 w-full h-full object-cover" style="opacity:1; filter:brightness(.42) grayscale(.25) contrast(1.05);">
+        <source src="1-4.mp4" type="video/mp4" />
+      </video>
+      <video id="hero-b" muted playsinline class="absolute inset-0 w-full h-full object-cover" style="opacity:0; filter:brightness(.42) grayscale(.25) contrast(1.05);">
+        <source src="4-1.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <!-- vignette + grid -->
+    <div class="absolute inset-0 z-[1] pointer-events-none" style="background:radial-gradient(120% 90% at 50% 35%, transparent 30%, rgba(12,12,17,.85) 100%);"></div>
+    <div class="absolute inset-0 z-[1] pointer-events-none opacity-[.10]"
+         style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px); background-size:90px 90px;"></div>
+
+    <!-- side institutional labels -->
+    <div class="hidden lg:block absolute left-6 top-1/2 -translate-y-1/2 z-[3] text-off-white/60">
+      <span class="vlabel font-mono text-[10px] tracking-[.5em] uppercase">EST. 2020 · MAKASSAR</span>
+    </div>
+    <div class="hidden lg:block absolute right-6 top-1/2 -translate-y-1/2 z-[3] text-off-white/60">
+      <span class="vlabel font-mono text-[10px] tracking-[.5em] uppercase">PERMANENT&nbsp;COLLECTION</span>
+    </div>
+
+    <!-- top spacer -->
+    <div class="relative z-[3] pt-24 px-6 text-center">
+      <p class="font-mono text-off-white/70 text-[10px] md:text-[11px] tracking-[.55em] uppercase reveal in">Museum Karya Digital</p>
+    </div>
+
+    <!-- center title -->
+    <div class="relative z-[3] flex-1 flex flex-col items-center justify-center text-center px-6">
+      <p class="font-serif italic text-brass-light text-lg md:text-2xl mb-5 reveal in" style="transition-delay:.1s">Selamat datang di koleksi permanen</p>
+      <h1 class="font-cinzel text-off-white font-700 hero-title text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05] reveal in" style="transition-delay:.2s">
+        GALERI<br class="sm:hidden" /> DEVNOLIFE
+      </h1>
+      <div class="mt-7 flex items-center gap-4 reveal in" style="transition-delay:.35s">
+        <span class="h-px w-10 md:w-16 bg-brass/70"></span>
+        <span class="font-mono text-off-white/80 text-[10px] md:text-xs tracking-[.35em] uppercase">Andi Agung Dwi Arya</span>
+        <span class="h-px w-10 md:w-16 bg-brass/70"></span>
+      </div>
+      <p class="mt-6 max-w-xl text-off-white/70 font-sans text-sm md:text-base leading-relaxed reveal in" style="transition-delay:.45s">
+        Sebuah museum digital yang memamerkan <span class="text-brass-light">239 karya</span> —
+        dari riset kecerdasan dan visi komputer hingga aplikasi web dan sistem.
+      </p>
+    </div>
+
+    <!-- bottom bar -->
+    <div class="relative z-[3] pb-8 px-6 md:px-12">
+      <div class="max-w-[1400px] mx-auto flex items-end justify-between">
+        <a href="#overview" class="scroll-cue flex flex-col items-start gap-2 text-off-white/70 hover:text-brass-light transition-colors">
+          <span class="font-mono text-[10px] tracking-[.4em] uppercase">Masuk Galeri</span>
+          <span class="text-2xl leading-none">↓</span>
+        </a>
+        <div class="hidden sm:block text-right text-off-white/55 font-mono text-[10px] tracking-[.3em] uppercase leading-relaxed">
+          <p>Universitas Muhammadiyah Makassar</p>
+          <p>Kurator &amp; Pendiri · @devnolife</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="bg-ink text-off-white border-y border-off-white/10 overflow-hidden py-3 select-none">
+    <div class="marquee gap-0">
+      <div class="flex items-center gap-0 font-mono text-[11px] tracking-[.35em] uppercase">
+        <span class="px-8">★ Sedang Dipamerkan</span><span class="text-brass">/</span>
+        <span class="px-8">239 Repositori · 205 Orisinal</span><span class="text-brass">/</span>
+        <span class="px-8">Riset &amp; Kecerdasan</span><span class="text-brass">/</span>
+        <span class="px-8">Visi &amp; Multimedia</span><span class="text-brass">/</span>
+        <span class="px-8">Aplikasi &amp; Web</span><span class="text-brass">/</span>
+        <span class="px-8">Sistem &amp; Perkakas</span><span class="text-brass">/</span>
+      </div>
+      <div class="flex items-center gap-0 font-mono text-[11px] tracking-[.35em] uppercase" aria-hidden="true">
+        <span class="px-8">★ Sedang Dipamerkan</span><span class="text-brass">/</span>
+        <span class="px-8">239 Repositori · 205 Orisinal</span><span class="text-brass">/</span>
+        <span class="px-8">Riset &amp; Kecerdasan</span><span class="text-brass">/</span>
+        <span class="px-8">Visi &amp; Multimedia</span><span class="text-brass">/</span>
+        <span class="px-8">Aplikasi &amp; Web</span><span class="text-brass">/</span>
+        <span class="px-8">Sistem &amp; Perkakas</span><span class="text-brass">/</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COLLECTION OVERVIEW ============ -->
+  <section id="overview" class="bg-paper text-dark-charcoal py-24 md:py-32">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16 reveal">
+        <div>
+          <p class="font-mono text-brass text-[11px] tracking-[.4em] uppercase mb-4">001 — Ikhtisar Koleksi</p>
+          <h2 class="font-display text-4xl md:text-6xl leading-[1.05] max-w-2xl">
+            Sebuah arsip hidup yang<br class="hidden md:block" /> terus tumbuh tiap tahun.
+          </h2>
+        </div>
+        <p class="font-serif italic text-slate-gray text-xl md:text-2xl max-w-sm leading-snug">
+          “Tiap repositori adalah artefak — bukti dari rasa ingin tahu yang tak pernah selesai.”
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-steel-gray reveal">
+        <div class="border-b border-r border-steel-gray p-7 md:p-9">
+          <p class="font-display text-5xl md:text-6xl" id="stat-repos">239</p>
+          <p class="font-mono text-[11px] tracking-[.25em] uppercase text-medium-gray mt-3">Total Repositori</p>
+        </div>
+        <div class="border-b border-r border-steel-gray p-7 md:p-9">
+          <p class="font-display text-5xl md:text-6xl">205</p>
+          <p class="font-mono text-[11px] tracking-[.25em] uppercase text-medium-gray mt-3">Karya Orisinal</p>
+        </div>
+        <div class="border-b border-r border-steel-gray p-7 md:p-9">
+          <p class="font-display text-5xl md:text-6xl" id="stat-stars">—</p>
+          <p class="font-mono text-[11px] tracking-[.25em] uppercase text-medium-gray mt-3">Apresiasi (★)</p>
+        </div>
+        <div class="border-b border-r border-steel-gray p-7 md:p-9">
+          <p class="font-display text-5xl md:text-6xl">72</p>
+          <p class="font-mono text-[11px] tracking-[.25em] uppercase text-medium-gray mt-3">Pengikut</p>
+        </div>
+      </div>
+
+      <p class="mt-6 font-mono text-[11px] tracking-[.2em] uppercase text-medium-gray reveal">
+        153 publik · 86 privat · <span id="stat-curated">—</span> artefak terkurasi dipamerkan
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 reveal" id="lang-legend"></div>
+    </div>
+  </section>
+
+  <!-- ============ CURATED EXHIBITS ============ -->
+  <section id="exhibits" class="bg-off-white text-dark-charcoal py-24 md:py-32 border-t border-steel-gray">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div class="mb-16 reveal">
+        <p class="font-mono text-brass text-[11px] tracking-[.4em] uppercase mb-4">002 — Pameran Unggulan</p>
+        <h2 class="font-display text-4xl md:text-6xl leading-[1.05]">Karya Pilihan Kurator</h2>
+        <p class="mt-5 max-w-xl text-slate-gray leading-relaxed">
+          Sepuluh artefak yang paling banyak diapresiasi atau telah dipamerkan secara langsung kepada publik.
+        </p>
+      </div>
+      <div id="exhibit-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ============ THE GALLERIES ============ -->
+  <section id="galleries" class="bg-paper text-dark-charcoal py-24 md:py-32 border-t border-steel-gray">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12 reveal">
+        <div>
+          <p class="font-mono text-brass text-[11px] tracking-[.4em] uppercase mb-4">003 — Sayap Galeri</p>
+          <h2 class="font-display text-4xl md:text-6xl leading-[1.05]">Jelajahi Seluruh Koleksi</h2>
+        </div>
+        <p class="max-w-md text-slate-gray leading-relaxed">
+          Koleksi dibagi ke dalam empat sayap tematik. Pilih sebuah ruang untuk menelusuri artefak di dalamnya.
+        </p>
+      </div>
+
+      <!-- Wing tabs -->
+      <div class="flex flex-wrap gap-3 mb-12 reveal" id="wing-tabs"></div>
+
+      <!-- Catalog grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <p id="catalog-count" class="mt-12 font-mono text-[11px] tracking-[.3em] uppercase text-medium-gray text-center"></p>
+    </div>
+  </section>
+
+  <!-- ============ CURATOR'S NOTE ============ -->
+  <section id="curator" class="bg-ink text-off-white py-24 md:py-36 border-t border-off-white/10 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-[.06] pointer-events-none"
+         style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px); background-size:80px 80px;"></div>
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 relative">
+      <div class="grid lg:grid-cols-[0.9fr_1.4fr] gap-14 items-center">
+        <div class="reveal">
+          <div class="corners p-3 inline-block">
+            <img src="https://avatars.githubusercontent.com/u/73697540?v=4" alt="Andi Agung Dwi Arya"
+                 class="w-56 h-56 md:w-72 md:h-72 object-cover grayscale" loading="lazy" />
+          </div>
+          <div class="mt-6 font-mono text-[10px] tracking-[.3em] uppercase text-off-white/55 leading-relaxed">
+            <p>Plat No. 00 — Potret Kurator</p>
+            <p>Andi Agung Dwi Arya, b. Makassar</p>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay:.1s">
+          <p class="font-mono text-brass text-[11px] tracking-[.4em] uppercase mb-6">004 — Catatan Kurator</p>
+          <h2 class="font-display text-3xl md:text-5xl leading-[1.12] mb-8">
+            Saya membangun, membongkar, lalu membangun lagi — supaya paham cara kerja sesuatu.
+          </h2>
+          <div class="space-y-5 text-off-white/75 leading-relaxed max-w-2xl">
+            <p>
+              Halo, saya <span class="text-brass-light font-500">Andi Agung Dwi Arya</span> — seorang
+              <span class="font-serif italic text-brass-light text-lg">“typescript wizard”</span> dari
+              Universitas Muhammadiyah Makassar. Museum ini adalah cara saya merawat ingatan atas setiap proyek
+              yang pernah saya kerjakan.
+            </p>
+            <p>
+              Minat saya membentang dari riset kecerdasan buatan dan pemrosesan bahasa Indonesia, visi komputer
+              dan multimedia, hingga membangun aplikasi web, dashboard, serta sistem dan perkakas pengembang.
+              Setiap artefak di sini adalah eksperimen — sebagian rapi, sebagian masih kasar, semuanya jujur.
+            </p>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-x-12 gap-y-6">
+            <div>
+              <p class="font-display text-3xl">239</p>
+              <p class="font-mono text-[10px] tracking-[.25em] uppercase text-off-white/55 mt-1">Total Repositori</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl">4</p>
+              <p class="font-mono text-[10px] tracking-[.25em] uppercase text-off-white/55 mt-1">Disiplin Utama</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl">UNISMUH</p>
+              <p class="font-mono text-[10px] tracking-[.25em] uppercase text-off-white/55 mt-1">Makassar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT / CONNECT ============ -->
+  <section id="visit" class="bg-off-white text-dark-charcoal py-24 md:py-32 border-t border-steel-gray">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div class="text-center mb-16 reveal">
+        <p class="font-mono text-brass text-[11px] tracking-[.4em] uppercase mb-5">005 — Informasi Kunjungan</p>
+        <h2 class="font-display text-4xl md:text-7xl leading-[1.04]">Mari terhubung.</h2>
+        <p class="mt-6 max-w-xl mx-auto text-slate-gray leading-relaxed">
+          Pintu museum selalu terbuka. Telusuri koleksi lengkap, ikuti karya terbaru, atau sapa langsung sang kurator.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+        <a href="https://github.com/devnolife" target="_blank" rel="noopener"
+           class="placard group bg-canvas-white border border-steel-gray p-8 flex flex-col justify-between min-h-[200px]">
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-[11px] tracking-[.3em] uppercase text-medium-gray">Pintu Utama</span>
+            <span class="text-xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+          </div>
+          <div>
+            <p class="font-display text-3xl mb-1">GitHub</p>
+            <p class="text-slate-gray text-sm">@devnolife · 239 repositori</p>
+          </div>
+        </a>
+        <a href="https://twitter.com/devnolife" target="_blank" rel="noopener"
+           class="placard group bg-canvas-white border border-steel-gray p-8 flex flex-col justify-between min-h-[200px]">
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-[11px] tracking-[.3em] uppercase text-medium-gray">Buku Tamu</span>
+            <span class="text-xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+          </div>
+          <div>
+            <p class="font-display text-3xl mb-1">X / Twitter</p>
+            <p class="text-slate-gray text-sm">@devnolife</p>
+          </div>
+        </a>
+        <a href="https://github.com/devnolife?tab=repositories" target="_blank" rel="noopener"
+           class="placard group bg-night-sky text-off-white border border-night-sky p-8 flex flex-col justify-between min-h-[200px]">
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-[11px] tracking-[.3em] uppercase text-off-white/60">Arsip Lengkap</span>
+            <span class="text-xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+          </div>
+          <div>
+            <p class="font-display text-3xl mb-1">Seluruh Koleksi</p>
+            <p class="text-off-white/70 text-sm">Telusuri 239 karya di GitHub</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-ink text-off-white/70 border-t border-off-white/10 py-14">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <span class="font-cinzel font-700 tracking-[.3em] text-off-white text-sm">GALERI DEVNOLIFE</span>
+      </div>
+      <p class="font-mono text-[10px] tracking-[.3em] uppercase text-center">
+        © <span id="year"></span> Andi Agung Dwi Arya · Makassar, Indonesia
+      </p>
+      <div class="flex items-center gap-6 font-mono text-[10px] tracking-[.3em] uppercase">
+        <a href="https://github.com/devnolife" target="_blank" rel="noopener" class="hover:text-brass-light transition-colors">GitHub</a>
+        <a href="https://twitter.com/devnolife" target="_blank" rel="noopener" class="hover:text-brass-light transition-colors">Twitter</a>
+        <a href="#entrance" class="hover:text-brass-light transition-colors">↑ Atas</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============ COLLECTION DATA (real, curated from GitHub) ============ */
+    const WINGS = {
+      ai:      { label: "Riset & Kecerdasan", color:"#0081c0" },
+      vision:  { label: "Visi & Multimedia",  color:"#b8a06a" },
+      web:     { label: "Aplikasi & Web",     color:"#41a1cf" },
+      systems: { label: "Sistem & Perkakas",  color:"#5a574f" },
+    };
+
+    const COLLECTION = [
+      // ---- AI / Riset ----
+      { t:"Academic Text Summarization ID", r:"academic-text-summarization-id", w:"ai", lang:"Python", y:2026, s:1, live:null,
+        d:"Peringkasan otomatis dokumen akademik Indonesia: ekstraktif (TextRank) & abstraktif (IndoBERT/mT5), dievaluasi dengan ROUGE." },
+      { t:"Research Journal Search", r:"research-journal-rearch-", w:"ai", lang:"HTML", y:2026, s:1, live:null,
+        d:"Mesin pencari jurnal ilmiah berbasis Content-Based Filtering — TF-IDF & Cosine Similarity untuk perankingan paper." },
+      { t:"LLM Wizard Research", r:"llm-wizard-research", w:"ai", lang:"Python", y:2026, s:1, live:null,
+        d:"Eksperimen riset memanfaatkan Large Language Model untuk alur kerja akademik." },
+      { t:"Invisible Plagiarism Toolkit", r:"invisible_plagiarism_toolkit", w:"ai", lang:"Python", y:2025, s:0, live:null, feat:true,
+        d:"Toolkit steganografi dokumen: substitusi Unicode, manipulasi metadata, dan modifikasi tak kasat mata." },
+      { t:"Turnitin OCR Detector", r:"turnitin", w:"ai", lang:"JavaScript", y:2025, s:5, live:null, feat:true,
+        d:"Sistem deteksi plagiarisme berbasis OCR untuk dokumen hasil pindaian." },
+      { t:"Turnitin Dashboard", r:"turnitin-dashboard-nextjs", w:"ai", lang:"TypeScript", y:2026, s:4, live:null,
+        d:"Antarmuka dashboard Next.js untuk mengelola pemeriksaan plagiarisme." },
+      { t:"Parafrase System", r:"parafrase-system", w:"ai", lang:"Python", y:2025, s:1, live:null,
+        d:"Sistem parafrase teks bahasa Indonesia berbasis model bahasa." },
+      { t:"IndoT5 Parafrase", r:"indot5-parafse", w:"ai", lang:"Python", y:2026, s:0, live:null,
+        d:"Parafrase kalimat memakai model IndoT5 yang disesuaikan untuk Bahasa Indonesia." },
+      { t:"Machine Learning UNHAS", r:"machine-learning-unhas", w:"ai", lang:"Python", y:2025, s:0, live:null,
+        d:"Kumpulan eksperimen dan tugas pembelajaran mesin." },
+      { t:"Hyperopt Image Classifier", r:"hyperopt-image-classifier", w:"ai", lang:"HTML", y:2026, s:0, live:null,
+        d:"Klasifikasi citra dengan optimasi hiperparameter otomatis (Hyperopt)." },
+      { t:"Smart Research", r:"smart_research", w:"ai", lang:"Python", y:2025, s:1, live:null,
+        d:"Asisten riset cerdas untuk pencarian dan analisis literatur." },
+      { t:"Cosine Judul", r:"cosine-judul", w:"ai", lang:"—", y:2025, s:1, live:null,
+        d:"Pengukuran kemiripan judul memakai cosine similarity untuk deteksi duplikasi." },
+
+      // ---- VISION / Multimedia ----
+      { t:"Multimedia Python", r:"multimedia-python", w:"vision", lang:"Python", y:2025, s:12, live:null, feat:true,
+        d:"Kurikulum pemrograman multimedia: manipulasi gambar, audio, dan video memakai berbagai pustaka Python." },
+      { t:"FaceSwap", r:"faceswap", w:"vision", lang:"TypeScript", y:2025, s:5, live:"https://faceswap-delta.vercel.app", feat:true,
+        d:"Aplikasi pertukaran wajah berbasis web dengan pipeline visi komputer." },
+      { t:"Computer Vision", r:"computer-vision", w:"vision", lang:"Python", y:2025, s:0, live:null,
+        d:"Eksperimen fundamental visi komputer: deteksi, transformasi, dan ekstraksi fitur." },
+      { t:"Visicom Segmentation", r:"visicom-segmentation", w:"vision", lang:"Python", y:2025, s:0, live:null,
+        d:"Segmentasi citra untuk pemisahan objek dan wilayah." },
+      { t:"Bilinear Interpolation", r:"bilinear-interpolation", w:"vision", lang:"HTML", y:2025, s:0, live:null,
+        d:"Pustaka interpolasi nilai piksel untuk resize, rotate, dan warp geometri." },
+      { t:"LSB Steganography", r:"lsb", w:"vision", lang:"Python", y:2025, s:0, live:null,
+        d:"Penyisipan pesan tersembunyi dalam citra dengan teknik Least Significant Bit." },
+      { t:"Steno", r:"steno", w:"vision", lang:"HTML", y:2025, s:1, live:null,
+        d:"Eksperimen steganografi penyembunyian data pada media." },
+      { t:"Security Risk", r:"security-risk", w:"vision", lang:"HTML", y:2025, s:0, live:null,
+        d:"Studi analisis risiko keamanan dan visualisasinya." },
+
+      // ---- WEB / Aplikasi ----
+      { t:"DigiTaqiqah", r:"DigiTaqiqah", w:"web", lang:"TypeScript", y:2026, s:6, live:"https://undangan-aqiqah-plum.vercel.app", feat:true,
+        d:"Undangan digital interaktif untuk acara Aqiqah — animasi elegan, tema islami, mobile-first." },
+      { t:"CostPilot", r:"costpilot", w:"web", lang:"TypeScript", y:2025, s:5, live:null, feat:true,
+        d:"Aplikasi perencanaan proyek dengan estimasi biaya & waktu otomatis dari deskripsi proyek." },
+      { t:"Capstone", r:"capstone", w:"web", lang:"TypeScript", y:2026, s:1, live:"https://capstone-flax-omega.vercel.app", feat:true,
+        d:"Proyek capstone aplikasi web full-stack yang telah dirilis publik." },
+      { t:"Metito ID", r:"metito-id", w:"web", lang:"TypeScript", y:2025, s:1, live:"https://v0-heavy-equipment-e-commerce.vercel.app", feat:true,
+        d:"Platform e-commerce alat berat dengan antarmuka modern." },
+      { t:"PIKOM FT", r:"pikom-ft", w:"web", lang:"TypeScript", y:2026, s:1, live:"https://pikom-ft.vercel.app",
+        d:"Situs organisasi PIKOM Fakultas Teknik." },
+      { t:"Aksi Hijau Admin", r:"aksi-hijau-admin", w:"web", lang:"TypeScript", y:2026, s:0, live:"https://aksi-hijau-admin.vercel.app",
+        d:"Panel admin untuk program lingkungan 'Aksi Hijau'." },
+      { t:"Silva", r:"silva", w:"web", lang:"React Native", y:2025, s:0, live:null,
+        d:"Aplikasi mobile pencatatan & pemantauan data pohon: spesies, tinggi, diameter, dan lokasi GPS." },
+      { t:"Karirku", r:"karirku", w:"web", lang:"TypeScript", y:2026, s:0, live:null,
+        d:"Platform pengembangan karier dan lowongan." },
+      { t:"Perpustakaan", r:"perpustakaan", w:"web", lang:"TypeScript", y:2026, s:1, live:null,
+        d:"Sistem manajemen perpustakaan digital." },
+      { t:"Habit Tracker", r:"habit-tracker", w:"web", lang:"TypeScript", y:2026, s:0, live:null,
+        d:"Aplikasi pelacak kebiasaan harian." },
+      { t:"LMS Al-Fatih", r:"lms-alfatih", w:"web", lang:"TypeScript", y:2026, s:0, live:null,
+        d:"Learning Management System untuk lembaga pendidikan." },
+      { t:"Tajwid", r:"tajwid", w:"web", lang:"TypeScript", y:2026, s:1, live:null,
+        d:"Aplikasi pembelajaran tajwid Al-Qur'an." },
+      { t:"Dashboard Kurikulum", r:"dashboard-kurikulum", w:"web", lang:"TypeScript", y:2025, s:0, live:null,
+        d:"Dashboard pengelolaan kurikulum akademik." },
+      { t:"GuruPintar Dashboard", r:"gurupintar-dashboard", w:"web", lang:"—", y:2025, s:4, live:null,
+        d:"Dashboard platform guru pintar." },
+      { t:"SaaS WhatsApp Dashboard", r:"saas-whatsapp-dashboard", w:"web", lang:"TypeScript", y:2025, s:5, live:null,
+        d:"Dashboard SaaS untuk layanan otomasi WhatsApp." },
+      { t:"Prestasi Mahasiswa", r:"prestasi-mahasiswa", w:"web", lang:"HTML", y:2025, s:0, live:null,
+        d:"Sistem pencatatan prestasi mahasiswa." },
+
+      // ---- SYSTEMS / Tools ----
+      { t:"WhatsApp API", r:"whatsapp-api", w:"systems", lang:"JavaScript", y:2025, s:5, live:null, feat:true,
+        d:"Layanan API untuk integrasi dan otomasi pesan WhatsApp." },
+      { t:"Generate Document API", r:"generate-document-api", w:"systems", lang:"JavaScript", y:2025, s:4, live:null, feat:true,
+        d:"API pembuatan dokumen otomatis dari template." },
+      { t:"GitHub Project Proposal", r:"github-project", w:"systems", lang:"JavaScript", y:2025, s:1, live:null,
+        d:"Generator proposal proyek dari data GitHub — antarmuka web & CLI." },
+      { t:"UMKM Payment", r:"umkm-payment", w:"systems", lang:"Go", y:2026, s:0, live:null,
+        d:"Layanan pembayaran untuk UMKM, ditulis dengan Go." },
+      { t:"Hadoop Toolkit", r:"hadoop", w:"systems", lang:"Python", y:2025, s:1, live:null,
+        d:"Skrip Python untuk operasi Hadoop dan HDFS." },
+      { t:"Dijkstra Heap", r:"dijkstra-heap", w:"systems", lang:"C", y:2025, s:0, live:null,
+        d:"Implementasi, paralelisasi (OpenMP & Cilk), dan analisis perbandingan algoritma Dijkstra." },
+      { t:"Magic IDE", r:"magic-ide", w:"systems", lang:"TypeScript", y:2026, s:1, live:null,
+        d:"Lingkungan pengembangan terpadu eksperimental." },
+      { t:"CodeInspector", r:"CodeInspector", w:"systems", lang:"Python", y:2025, s:0, live:null,
+        d:"Alat analisis dan inspeksi kode statis." },
+      { t:"SQL Wizard", r:"sql-wizard", w:"systems", lang:"—", y:2025, s:0, live:null,
+        d:"Asisten pembangun & eksplorasi kueri SQL." },
+      { t:"Certi-Gen", r:"certi-gen", w:"systems", lang:"TypeScript", y:2025, s:1, live:null,
+        d:"Generator sertifikat massal dari template." },
+      { t:"Scrapper", r:"scrapper", w:"systems", lang:"Python", y:2025, s:1, live:null,
+        d:"Perkakas web scraping untuk pengumpulan data." },
+      { t:"Portfolio BSPWM", r:"portfolio-bspwm", w:"systems", lang:"TypeScript", y:2025, s:5, live:null,
+        d:"Portfolio bertema window manager BSPWM bergaya ricing Linux." },
+      { t:"TryHackMe", r:"TryHackMe", w:"systems", lang:"TypeScript", y:2026, s:1, live:null,
+        d:"Catatan & perkakas dari tantangan keamanan siber TryHackMe." },
+
+      // ---- Tambahan: repo publik penting ----
+      { t:"CRUD Node Prisma", r:"crud-node-prisma", w:"systems", lang:"JavaScript", y:2024, s:21, live:null, feat:true,
+        d:"Boilerplate CRUD lengkap dengan Node.js & Prisma ORM — referensi populer untuk REST API." },
+      { t:"Next Fullstack", r:"next-fullstack", w:"systems", lang:"JavaScript", y:2024, s:6, live:null, feat:true,
+        d:"Kerangka aplikasi full-stack Next.js siap pakai untuk memulai proyek dengan cepat." },
+      { t:"Certi-Gen Distributor", r:"certi-gen-distributor", w:"systems", lang:"JavaScript", y:2024, s:5, live:null, feat:true,
+        d:"Pembuatan & distribusi sertifikat otomatis melalui email dan WhatsApp." },
+      { t:"SaaS RPS", r:"saas-rps", w:"web", lang:"TypeScript", y:2024, s:5, live:"https://rps-six-beta.vercel.app", feat:true,
+        d:"Platform SaaS penyusun Rencana Pembelajaran Semester (RPS) untuk dosen." },
+      { t:"Apps FT", r:"apps-ft", w:"web", lang:"JavaScript", y:2024, s:5, live:null,
+        d:"Kumpulan aplikasi internal Fakultas Teknik." },
+      { t:"TurnitinApp Frontend", r:"turnitinApp-frontend", w:"web", lang:"SCSS", y:2025, s:5, live:null,
+        d:"Antarmuka frontend untuk aplikasi pemeriksaan plagiarisme Turnitin." },
+      { t:"Generate RPP", r:"generate-rpp", w:"web", lang:"TypeScript", y:2024, s:4, live:null,
+        d:"Generator Rencana Pelaksanaan Pembelajaran (RPP) otomatis untuk guru." },
+      { t:"SaaS Generate Docs", r:"saas-generate-docs", w:"systems", lang:"TypeScript", y:2024, s:4, live:null,
+        d:"Layanan SaaS pembuatan dokumen dari template secara massal." },
+      { t:"Jurnal Generate", r:"jurnalGenerate", w:"ai", lang:"Python", y:2024, s:4, live:null, feat:true,
+        d:"Pembuatan draf jurnal ilmiah otomatis dari naskah skripsi dengan Python." },
+      { t:"Scan Data OCR", r:"scanData", w:"vision", lang:"Python", y:2024, s:4, live:null,
+        d:"Pemindaian & ekstraksi data dari dokumen menggunakan OCR Python." },
+      { t:"Convert PDF API", r:"convert-pdf", w:"systems", lang:"Python", y:2024, s:3, live:null,
+        d:"Layanan API berbasis Flask untuk konversi dan pemrosesan berkas PDF." },
+      { t:"Next JWT", r:"next-jwt", w:"systems", lang:"JavaScript", y:2024, s:4, live:null,
+        d:"Implementasi autentikasi Next.js dengan JSON Web Token." },
+      { t:"WindExpoRouter", r:"WindExpoRouter", w:"web", lang:"JavaScript", y:2024, s:4, live:null,
+        d:"Template React Native modern (Expo Router) bergaya NativeWind." },
+      { t:"Mobile Falaq", r:"mobile-falaq", w:"web", lang:"JavaScript", y:2025, s:4, live:null,
+        d:"Aplikasi mobile falaq untuk perhitungan waktu & arah ibadah." },
+      { t:"Dashboard LPKA", r:"dashboard-lpka", w:"web", lang:"JavaScript", y:2024, s:4, live:null,
+        d:"Dashboard pengelolaan data untuk LPKA." },
+      { t:"Turnitin Dashboard (JS)", r:"turnitin-dashboard", w:"web", lang:"JavaScript", y:2024, s:4, live:null,
+        d:"Versi awal dashboard manajemen pemeriksaan plagiarisme." },
+      { t:"Aethra", r:"aethra", w:"ai", lang:"—", y:2024, s:2, live:null,
+        d:"Sistem deteksi plagiarisme semantik berbasis pemahaman makna kalimat." },
+      { t:"Document Security", r:"document-security", w:"systems", lang:"TypeScript", y:2024, s:2, live:null,
+        d:"Demonstrasi pengamanan dokumen dengan Next.js." },
+      { t:"Ledger System", r:"edger-system", w:"web", lang:"TypeScript", y:2024, s:1, live:"https://v0-multi-tiered-ledger-system.vercel.app",
+        d:"Sistem buku besar (ledger) multi-tingkat untuk pencatatan keuangan." },
+      { t:"Document Generator API", r:"document-generator-api", w:"systems", lang:"JavaScript", y:2024, s:1, live:null,
+        d:"Layanan REST berbasis Node.js untuk menghasilkan dokumen secara terprogram." },
+      { t:"ElectronGuard", r:"ElectronGuard", w:"systems", lang:"JavaScript", y:2024, s:1, live:null,
+        d:"Aplikasi desktop Electron.js dengan backend Node.js/Express." },
+      { t:"LPKA Web", r:"lpka-web", w:"web", lang:"SCSS", y:2024, s:4, live:null,
+        d:"Landing page resmi LPKA." },
+    ];
+
+    const GH = "https://github.com/devnolife/";
+
+    /* ============ RENDER HELPERS ============ */
+    const esc = (s)=>String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+    function placard(item, idx){
+      const wing = WINGS[item.w];
+      const num = String(idx).padStart(3,'0');
+      const live = item.live
+        ? `<a href="${esc(item.live)}" target="_blank" rel="noopener" class="font-mono text-[11px] tracking-[.18em] uppercase text-cofounder-blue underline-grow">Pameran Langsung ↗</a>`
+        : '';
+      const star = item.s>0 ? `<span class="font-mono text-[11px] text-medium-gray">★ ${item.s}</span>` : '';
+      return `
+      <article class="placard bg-canvas-white border border-steel-gray flex flex-col" data-wing="${item.w}">
+        <div class="relative h-40 overflow-hidden bg-cool-gray corners">
+          <img class="frame-img absolute inset-0 w-full h-full object-cover grayscale opacity-90"
+               src="https://opengraph.githubassets.com/1/devnolife/${esc(item.r)}"
+               alt="${esc(item.t)}" loading="lazy"
+               onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#1f1f29,#2c2c2c)';" />
+          <span class="absolute top-3 left-3 font-mono text-[10px] tracking-[.2em] text-off-white bg-ink/70 px-2 py-1 backdrop-blur-sm">EXH.${num}</span>
+          <span class="absolute top-3 right-3 font-mono text-[9px] tracking-[.18em] uppercase px-2 py-1"
+                style="background:${wing.color};color:#fff;">${esc(wing.label)}</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[10px] tracking-[.22em] uppercase text-medium-gray">${esc(item.lang)} · ${item.y}</span>
+            ${star}
+          </div>
+          <h3 class="font-display text-2xl leading-tight mb-2">${esc(item.t)}</h3>
+          <p class="text-slate-gray text-sm leading-relaxed flex-1">${esc(item.d)}</p>
+          <div class="mt-5 pt-4 border-t border-cool-gray flex items-center justify-between gap-3">
+            <a href="${GH}${esc(item.r)}" target="_blank" rel="noopener"
+               class="font-mono text-[11px] tracking-[.18em] uppercase text-dark-charcoal underline-grow">Lihat Karya ↗</a>
+            ${live}
+          </div>
+        </div>
+      </article>`;
+    }
+
+    /* ============ SCROLL REVEAL (defined early; used by renderers) ============ */
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold:0.12 });
+    function observeReveal(nodes){ nodes.forEach((n,i)=>{ n.classList.add('reveal'); n.style.transitionDelay=(i%3*0.06)+'s'; io.observe(n); }); }
+
+    /* ============ STATS ============ */
+    const totalStars = COLLECTION.reduce((a,b)=>a+(b.s||0),0);
+    document.getElementById('stat-curated').textContent = COLLECTION.length;
+    document.getElementById('stat-stars').textContent = 257; // total ★ across all 239 owned repos
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Language legend
+    const langCount = {};
+    COLLECTION.forEach(i=>{ if(i.lang && i.lang!=='—') langCount[i.lang]=(langCount[i.lang]||0)+1; });
+    const legend = Object.entries(langCount).sort((a,b)=>b[1]-a[1]);
+    document.getElementById('lang-legend').innerHTML = legend.map(([l,c])=>
+      `<span class="flex items-center gap-2 font-mono text-[11px] tracking-[.15em] uppercase text-slate-gray">
+         <span class="w-2 h-2 rounded-full bg-brass inline-block"></span>${esc(l)} <span class="text-medium-gray">·${c}</span>
+       </span>`).join('');
+
+    /* ============ EXHIBITS (featured) ============ */
+    const featured = COLLECTION.filter(i=>i.feat);
+    document.getElementById('exhibit-grid').innerHTML =
+      featured.map((it)=>placard(it, COLLECTION.indexOf(it)+1)).join('');
+
+    /* ============ GALLERIES (filterable) ============ */
+    const tabsEl = document.getElementById('wing-tabs');
+    const gridEl = document.getElementById('catalog-grid');
+    const countEl = document.getElementById('catalog-count');
+    const tabs = [['all','Semua Sayap'], ...Object.entries(WINGS).map(([k,v])=>[k,v.label])];
+
+    function renderTabs(active){
+      tabsEl.innerHTML = tabs.map(([k,label])=>{
+        const count = k==='all'?COLLECTION.length:COLLECTION.filter(i=>i.w===k).length;
+        return `<button class="wing-tab font-mono text-[11px] tracking-[.18em] uppercase border border-steel-gray px-5 py-3 hover:border-night-sky"
+                  data-wing="${k}" data-active="${k===active}">${esc(label)} <span class="opacity-50">${count}</span></button>`;
+      }).join('');
+      tabsEl.querySelectorAll('.wing-tab').forEach(b=>{
+        b.addEventListener('click', ()=>renderCatalog(b.dataset.wing));
+      });
+    }
+
+    function renderCatalog(active){
+      renderTabs(active);
+      const list = active==='all' ? COLLECTION : COLLECTION.filter(i=>i.w===active);
+      gridEl.innerHTML = list.map((it)=>placard(it, COLLECTION.indexOf(it)+1)).join('');
+      countEl.textContent = `Menampilkan ${list.length} dari ${COLLECTION.length} artefak terkurasi`;
+      observeReveal(gridEl.querySelectorAll('.placard'));
+    }
+    renderCatalog('all');
+
+    /* ============ ACTIVATE REVEAL ON STATIC NODES ============ */
+    document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
+    observeReveal(document.querySelectorAll('#exhibit-grid .placard'));
+
+    /* ============ TOP BAR SCROLL STATE ============ */
+    const topbar = document.getElementById('topbar');
+    function onScroll(){
+      if(window.scrollY > window.innerHeight*0.85){
+        topbar.classList.add('bg-ink/90','backdrop-blur-md','shadow-lg');
+        topbar.classList.remove('text-off-white');
+        topbar.classList.add('text-off-white');
+      } else {
+        topbar.classList.remove('bg-ink/90','backdrop-blur-md','shadow-lg');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+    /* ============ HERO VIDEO CROSSFADE LOOP ============ */
+    (function(){
+      const a = document.getElementById('hero-a');
+      const b = document.getElementById('hero-b');
+      if(!a || !b) return;
+      let showingA = true;
+      function fade(){
+        if(showingA){ a.style.transition='opacity 1.2s'; b.style.transition='opacity 1.2s'; b.currentTime=0; b.play().catch(()=>{}); a.style.opacity='0'; b.style.opacity='1'; }
+        else { a.currentTime=0; a.play().catch(()=>{}); a.style.opacity='1'; b.style.opacity='0'; }
+        showingA=!showingA;
+      }
+      a.addEventListener('ended', fade);
+      b.addEventListener('ended', fade);
+      a.play().catch(()=>{});
+    })();
+
+    /* ============ CUSTOM CURSOR ============ */
+    (function(){
+      const dot = document.getElementById('cur-dot');
+      const ring = document.getElementById('cur-ring');
+      if(!dot||!ring) return;
+      let rx=0, ry=0, mx=0, my=0;
+      window.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+      function loop(){ rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); }
+      loop();
+      document.addEventListener('mouseover', e=>{
+        if(e.target.closest('a,button,.placard')) ring.classList.add('grow'); else ring.classList.remove('grow');
+      });
+    })();
+  </script>
+</body>
+</html>

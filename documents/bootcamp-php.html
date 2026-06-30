@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHP + Laravel Bootcamp · MindFlex Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16121f; --bg2:#1d1830; --panel:#211b35; --panel2:#2a2342;
+  --ink:#ece8f5; --muted:#a79fc4; --line:#34294f;
+  --php:#9b8cce; --php2:#777bb4; --lar:#ff3b2f; --lar2:#ff6a4d;
+  --green:#39d98a; --red:#ff5d6c; --cyan:#46d6e0; --amber:#ffce54;
+  --r:16px; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hanken Grotesk',sans-serif;background:var(--bg);color:var(--ink);
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 88% -8%, rgba(119,123,180,.18), transparent 60%),
+    radial-gradient(700px 420px at -6% 8%, rgba(255,59,47,.10), transparent 55%);
+  background-attachment:fixed;
+}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1;letter-spacing:-.02em}
+code,pre,kbd,.mono{font-family:var(--mono)}
+a{color:var(--php);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* HEADER */
+header{padding:30px 0 14px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--php);margin-bottom:10px}
+header h1{font-size:clamp(30px,5vw,52px);font-weight:800}
+header h1 .red{color:var(--lar)}
+.sub{color:var(--muted);margin-top:8px;max-width:640px;font-size:15px}
+.elephant{position:absolute;right:-10px;top:10px;font-size:120px;opacity:.06;transform:rotate(-8deg);pointer-events:none}
+.hbadges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hbadge{font-family:var(--mono);font-size:11px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel)}
+.hbadge b{color:var(--ink)}
+
+/* TABS */
+nav.tabs{position:sticky;top:0;z-index:40;background:rgba(22,18,31,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-bottom:26px}
+.tabrow{display:flex;gap:4px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;font-family:var(--mono);font-size:12.5px;color:var(--muted);background:transparent;border:1px solid transparent;padding:8px 13px;border-radius:10px;cursor:pointer;transition:.15s;font-weight:500}
+.tab:hover{color:var(--ink);background:var(--panel)}
+.tab.active{color:#fff;background:linear-gradient(120deg,var(--php2),var(--lar));border-color:transparent}
+
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section{margin-bottom:40px}
+
+/* CARDS */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.08em}
+.pill.php{background:rgba(119,123,180,.18);color:var(--php)}
+.pill.lar{background:rgba(255,59,47,.16);color:var(--lar2)}
+.pill.easy{background:rgba(57,217,138,.16);color:var(--green)}
+.pill.med{background:rgba(255,206,84,.16);color:var(--amber)}
+.pill.hard{background:rgba(255,93,108,.16);color:var(--red)}
+h2.sec{font-size:13px;font-family:var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* CODE */
+pre{background:#120e1c;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.65;margin:10px 0;color:#d8d2ea}
+pre .k{color:#c792ea}pre .s{color:#9ccc8f}pre .f{color:#82aaff}pre .c{color:#6b6390;font-style:italic}pre .v{color:#f5b87a}
+code.inl{background:var(--panel2);padding:2px 7px;border-radius:6px;font-size:12.5px;color:var(--php)}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td code{font-family:var(--mono);color:var(--cyan);font-size:12.5px}
+tr:last-child td{border-bottom:none}
+
+/* PROGRESS */
+.prog{height:7px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--php2),var(--lar));width:0;transition:width .5s}
+
+/* ROADMAP */
+.day{border-left:2px solid var(--line);padding:0 0 4px 20px;position:relative;margin-bottom:18px}
+.day::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--php2);box-shadow:0 0 0 4px var(--bg)}
+.day h4{font-size:16px}
+.day .meta{font-family:var(--mono);font-size:11px;color:var(--php);letter-spacing:.1em;text-transform:uppercase}
+.day ul{margin:8px 0 0 16px;color:var(--muted);font-size:14px}
+
+/* QUIZ */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.q .stem{font-weight:500;margin-bottom:6px}
+.q .stem b{color:var(--php)}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:10px;margin-top:8px;cursor:pointer;font-size:14px;transition:.12s;font-family:inherit}
+.opt:hover{border-color:var(--php2)}
+.opt.correct{background:rgba(57,217,138,.14);border-color:var(--green);color:#bff5d8}
+.opt.wrong{background:rgba(255,93,108,.14);border-color:var(--red);color:#ffc9cf}
+.expl{margin-top:10px;font-size:13px;color:var(--muted);border-left:2px solid var(--php2);padding-left:12px;display:none}
+.expl.show{display:block}
+
+/* EDITOR / RUNNER */
+.editor{width:100%;min-height:150px;background:#120e1c;border:1px solid var(--line);border-radius:12px;color:#e7e2f3;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px;resize:vertical;tab-size:4}
+.editor:focus{outline:none;border-color:var(--php2)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{font-family:var(--mono);font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 16px;border-radius:10px;cursor:pointer;transition:.14s}
+.btn:hover{border-color:var(--php2);color:#fff}
+.btn.run{background:linear-gradient(120deg,var(--php2),var(--lar));border-color:transparent;color:#fff}
+.btn.run:hover{filter:brightness(1.08)}
+.console{margin-top:12px;background:#0d0a15;border:1px solid var(--line);border-radius:12px;padding:14px;font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;color:#cfc8e6;display:none;max-height:340px;overflow:auto}
+.console.show{display:block}
+.console.pass{border-color:var(--green)}
+.console.fail{border-color:var(--red)}
+.console .ok{color:var(--green)}.console .bad{color:var(--red)}
+.runspin{display:inline-block;width:13px;height:13px;border:2px solid var(--php);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{font-size:12.5px;color:var(--muted);background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.note b{color:var(--amber)}
+.status{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:8px}
+
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fbtn{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.fbtn.on{background:var(--php2);color:#fff;border-color:transparent}
+kbd{font-family:var(--mono);font-size:11px;background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+.lead{color:var(--muted);font-size:15px;max-width:680px}
+ul.clean{list-style:none}
+ul.clean li{padding-left:22px;position:relative;margin:6px 0;color:var(--muted)}
+ul.clean li::before{content:"▸";position:absolute;left:0;color:var(--php)}
+ul.clean li b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+  <div class="elephant">🐘</div>
+  <div class="eyebrow">Bootcamp · Persiapan MindFlex Education</div>
+  <h1>PHP <span style="color:var(--muted);font-weight:400">+</span> <span class="red">Laravel</span> Crash Course</h1>
+  <p class="sub">Refresh PHP dasar sampai mahir, lalu lompat ke Laravel — fokus ke yang dipakai di kerjaan nyata. Bisa <b style="color:var(--php)">jalankan kode PHP langsung di browser</b>. Dirancang khusus buat kamu yang sudah kuat di TypeScript/Node.</p>
+  <div class="hbadges">
+    <span class="hbadge">🎯 Target: <b>Senior Full Stack · MindFlex (Singapore)</b></span>
+    <span class="hbadge">⚡ Live PHP runner <b>(php-wasm)</b></span>
+    <span class="hbadge">🧠 <b>20</b> quiz · <b>6</b> latihan</span>
+  </div>
+  <div style="margin-top:18px">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;font-family:var(--mono)">
+      <span>PROGRESS BELAJAR</span><span id="progTxt">0%</span>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+  </div>
+</div>
+</header>
+
+<nav class="tabs"><div class="wrap"><div class="tabrow" id="tabrow">
+  <button class="tab active" data-v="mulai">⌂ Mulai</button>
+  <button class="tab" data-v="roadmap">🗺 Roadmap</button>
+  <button class="tab" data-v="phpdasar">🐘 PHP Dasar</button>
+  <button class="tab" data-v="oop">🧩 OOP & Modern</button>
+  <button class="tab" data-v="laravel">🔺 Laravel</button>
+  <button class="tab" data-v="cheat">📋 Cheat Sheet</button>
+  <button class="tab" data-v="quiz">❓ Quiz</button>
+  <button class="tab" data-v="live">▶ Live PHP</button>
+  <button class="tab" data-v="latihan">⌨ Latihan</button>
+</div></div></nav>
+
+<main class="wrap">
+
+<!-- MULAI -->
+<section class="view active" id="mulai">
+  <h2 class="sec">Briefing</h2>
+  <div class="card">
+    <h3>Kenapa bootcamp ini?</h3>
+    <p class="lead">Lowongan MindFlex butuh <b style="color:var(--ink)">PHP (advanced)</b> + opsional Laravel. Stack modern kamu (TypeScript, React, Node, SQL, AI) sudah sangat kuat — gap utamanya cuma PHP. Karena kamu pernah pakai PHP, ini soal <b style="color:var(--php)">refresh + naik level</b>, bukan dari nol.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card">
+      <span class="pill php">Strength</span>
+      <h3 style="margin-top:10px;font-size:17px">Yang sudah kamu kuasai</h3>
+      <ul class="clean" style="font-size:13.5px">
+        <li><b>OOP, REST, SQL</b> — transfer langsung</li>
+        <li><b>MVC & arsitektur</b> dari Next.js</li>
+        <li><b>Composer ≈ npm</b>, mirip banget</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="pill med">Refresh</span>
+      <h3 style="margin-top:10px;font-size:17px">Yang perlu di-refresh</h3>
+      <ul class="clean" style="font-size:13.5px">
+        <li><b>Sintaks PHP</b> ($var, ->, =>)</li>
+        <li><b>Array asosiatif</b> & fungsi built-in</li>
+        <li><b>Superglobals</b> ($_GET, $_POST)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="pill lar">Baru</span>
+      <h3 style="margin-top:10px;font-size:17px">Yang perlu dipelajari</h3>
+      <ul class="clean" style="font-size:13.5px">
+        <li><b>Laravel routing</b> & controller</li>
+        <li><b>Eloquent ORM</b> & migrations</li>
+        <li><b>Blade, middleware, Artisan</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Cara pakai</h3>
+    <ul class="clean">
+      <li>Ikuti <b>Roadmap</b> 5 hari — tiap hari ada fokus jelas.</li>
+      <li>Baca <b>PHP Dasar</b> & <b>OOP</b>, lalu praktik di tab <b>Live PHP</b> (jalankan kode beneran).</li>
+      <li><b>Laravel</b> = konsep + contoh (Laravel butuh server, jadi di sini fokus paham polanya).</li>
+      <li>Uji diri di <b>Quiz</b> dan kerjakan <b>Latihan</b> sampai semua test hijau ✅.</li>
+    </ul>
+    <div class="note">🌐 <b>Live PHP & Latihan</b> butuh internet saat pertama dijalankan (download runtime PHP ±5–10MB sekali, lalu cached). Pakai <b>Google Chrome/Edge</b> untuk hasil terbaik.</div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="view" id="roadmap">
+  <h2 class="sec">Rencana 5 Hari</h2>
+  <p class="lead" style="margin-bottom:20px">Tiap hari ±2–3 jam. Selesaikan PHP murni dulu (hari 1–2) baru Laravel (hari 3–5).</p>
+  <div id="roadmapHost"></div>
+</section>
+
+<!-- PHP DASAR -->
+<section class="view" id="phpdasar">
+  <h2 class="sec">PHP Fundamental</h2>
+  <div id="phpHost"></div>
+</section>
+
+<!-- OOP -->
+<section class="view" id="oop">
+  <h2 class="sec">OOP & Modern PHP (7.4 → 8.3)</h2>
+  <div id="oopHost"></div>
+</section>
+
+<!-- LARAVEL -->
+<section class="view" id="laravel">
+  <h2 class="sec">Laravel Essentials</h2>
+  <div class="note" style="margin-bottom:18px">ℹ️ Laravel butuh server PHP + Composer, jadi tidak bisa dijalankan di browser. Bagian ini fokus <b>memahami pola & alur</b> — yang paling sering ditanya di interview.</div>
+  <div id="larHost"></div>
+</section>
+
+<!-- CHEAT -->
+<section class="view" id="cheat">
+  <h2 class="sec">Cheat Sheet</h2>
+  <div id="cheatHost"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="quiz">
+  <h2 class="sec">Quiz · PHP & Laravel</h2>
+  <div class="controls" id="quizFilters"></div>
+  <div id="quizHost"></div>
+  <div class="card" style="text-align:center">
+    <div style="font-family:var(--mono);font-size:13px;color:var(--muted)">SKOR</div>
+    <div id="quizScore" style="font-family:'Bricolage Grotesque';font-size:34px;font-weight:800">0 / 0</div>
+    <button class="btn" id="quizReset" style="margin-top:10px">↺ Reset Quiz</button>
+  </div>
+</section>
+
+<!-- LIVE PHP -->
+<section class="view" id="live">
+  <h2 class="sec">Live PHP Editor</h2>
+  <p class="lead" style="margin-bottom:14px">Tulis PHP apa saja, klik <b>Run</b> (atau <kbd>Ctrl</kbd>+<kbd>Enter</kbd>). Output <code class="inl">echo</code>/<code class="inl">print_r</code> muncul di console.</p>
+  <textarea class="editor" id="liveEditor" spellcheck="false"><?php
+// Coba ubah & jalankan!
+$nama = "Andi";
+$angka = [5, 2, 9, 1, 7];
+
+sort($angka);
+echo "Halo, $nama!\n";
+echo "Terurut: " . implode(", ", $angka) . "\n";
+echo "Jumlah: " . array_sum($angka) . "\n";
+
+$user = ["role" => "developer", "stack" => ["PHP", "Laravel", "TS"]];
+echo "Stack: " . implode(" / ", $user["stack"]) . "\n";
+</textarea>
+  <div class="btnrow">
+    <button class="btn run" id="liveRun">▶ Run <span class="status">Ctrl+Enter</span></button>
+    <button class="btn" id="liveClear">✕ Clear</button>
+    <span class="status" id="liveStatus"></span>
+  </div>
+  <div class="console" id="liveConsole"></div>
+</section>
+
+<!-- LATIHAN -->
+<section class="view" id="latihan">
+  <h2 class="sec">Latihan Coding · Auto-Test</h2>
+  <p class="lead" style="margin-bottom:14px">Lengkapi fungsi, klik <b>Run Test</b>. Output kamu dibandingkan otomatis dengan hasil yang diharapkan.</p>
+  <div id="latihanHost"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  🐘 PHP + Laravel Bootcamp · dibuat untuk persiapan MindFlex Education ·
+  <a href="https://github.com/devnolife" target="_blank">github.com/devnolife</a>
+</div></footer>
+
+<script>
+/* ============ DATA: ROADMAP ============ */
+const ROADMAP=[
+  {d:"Hari 1",t:"Refresh Sintaks PHP",items:["Variabel, tipe, string interpolation, heredoc","Array (indexed & associative) + fungsi array_*","Control flow, loop, match expression","Function, arrow fn, default & named args"]},
+  {d:"Hari 2",t:"OOP & Modern PHP",items:["Class, properties, visibility, static","Interface, abstract, trait, namespace","Type declarations, nullable, union types, enum","Constructor promotion, readonly, null-safe ?->"]},
+  {d:"Hari 3",t:"Laravel Foundations",items:["Struktur project & Artisan CLI","Routing (web.php) + Route params","Controller (resource controller)","Request lifecycle & MVC flow"]},
+  {d:"Hari 4",t:"Database & Eloquent",items:["Migrations & schema builder","Eloquent model, relationships (hasMany, belongsTo)","Query builder vs Eloquent","Seeder, factory, tinker"]},
+  {d:"Hari 5",t:"API & Polish",items:["API resource routes + JSON responses","Validation (Form Request)","Middleware & auth (Sanctum)","Blade basics, .env, deployment dasar"]},
+];
+
+/* ============ DATA: PHP LESSONS ============ */
+const PHP_LESSONS=[
+  {t:"Variabel, Tipe & String",b:`PHP variabel selalu diawali <code class="inl">$</code> dan loosely-typed. String pakai interpolasi dengan double-quote.`,code:`<span class="k">$nama</span> = <span class="s">"Andi"</span>;        <span class="c">// string</span>
+<span class="k">$umur</span> = <span class="v">27</span>;            <span class="c">// int</span>
+<span class="k">$gaji</span> = <span class="v">25_000_000</span>;     <span class="c">// numeric separator (PHP 7.4+)</span>
+<span class="k">$aktif</span> = <span class="k">true</span>;        <span class="c">// bool</span>
+
+<span class="c">// Interpolasi: pakai double quote</span>
+<span class="f">echo</span> <span class="s">"Halo </span><span class="k">$nama</span><span class="s">, umur </span><span class="k">$umur</span><span class="s">\\n"</span>;
+<span class="f">echo</span> <span class="s">"Total: {</span><span class="k">$gaji</span><span class="s">}"</span>;   <span class="c">// {} untuk ekspresi</span>
+<span class="f">echo</span> <span class="s">'Single quote'</span>;       <span class="c">// TIDAK interpolasi</span>`},
+  {t:"Array (Indexed & Associative)",b:`Array PHP serbaguna — bisa list maupun map. Ini paling sering dipakai.`,code:`<span class="c">// Indexed</span>
+<span class="k">$buah</span> = [<span class="s">"apel"</span>, <span class="s">"mangga"</span>, <span class="s">"jeruk"</span>];
+<span class="f">echo</span> <span class="k">$buah</span>[<span class="v">0</span>];          <span class="c">// apel</span>
+<span class="k">$buah</span>[] = <span class="s">"pisang"</span>;       <span class="c">// push</span>
+
+<span class="c">// Associative (mirip object/map)</span>
+<span class="k">$user</span> = [
+  <span class="s">"nama"</span>  => <span class="s">"Andi"</span>,
+  <span class="s">"role"</span>  => <span class="s">"dev"</span>,
+  <span class="s">"skills"</span> => [<span class="s">"PHP"</span>, <span class="s">"Laravel"</span>],
+];
+<span class="f">echo</span> <span class="k">$user</span>[<span class="s">"nama"</span>];
+
+<span class="c">// Fungsi penting</span>
+<span class="f">count</span>(<span class="k">$buah</span>); <span class="f">in_array</span>(<span class="s">"apel"</span>, <span class="k">$buah</span>);
+<span class="f">array_map</span>(<span class="k">fn</span>(<span class="k">$x</span>)=> <span class="f">strtoupper</span>(<span class="k">$x</span>), <span class="k">$buah</span>);
+<span class="f">array_filter</span>(<span class="k">$buah</span>, <span class="k">fn</span>(<span class="k">$x</span>)=> <span class="f">strlen</span>(<span class="k">$x</span>)><span class="v">4</span>);`},
+  {t:"Control Flow & match",b:`<code class="inl">match</code> (PHP 8) = switch yang strict (===), mengembalikan nilai, tanpa fall-through.`,code:`<span class="c">// if / elseif / else</span>
+<span class="k">if</span> (<span class="k">$umur</span> >= <span class="v">18</span>) { <span class="f">echo</span> <span class="s">"dewasa"</span>; }
+<span class="k">elseif</span> (<span class="k">$umur</span> >= <span class="v">13</span>) { <span class="f">echo</span> <span class="s">"remaja"</span>; }
+<span class="k">else</span> { <span class="f">echo</span> <span class="s">"anak"</span>; }
+
+<span class="c">// match (return value, strict)</span>
+<span class="k">$label</span> = <span class="k">match</span>(<span class="k">$status</span>) {
+  <span class="s">"A"</span>, <span class="s">"B"</span> => <span class="s">"lulus"</span>,
+  <span class="s">"C"</span>      => <span class="s">"remedial"</span>,
+  <span class="k">default</span>  => <span class="s">"gagal"</span>,
+};
+
+<span class="c">// Ternary & null coalescing</span>
+<span class="k">$x</span> = <span class="k">$a</span> ?: <span class="s">"default"</span>;       <span class="c">// jika $a falsy</span>
+<span class="k">$y</span> = <span class="k">$data</span>[<span class="s">"key"</span>] ?? <span class="s">"none"</span>; <span class="c">// jika tidak ada/null</span>`},
+  {t:"Function & Arrow Function",b:`Type hints sangat dianjurkan di kode modern. Arrow fn auto-capture variabel parent.`,code:`<span class="c">// Function dengan type hints</span>
+<span class="k">function</span> <span class="f">total</span>(<span class="k">float</span> <span class="k">$harga</span>, <span class="k">int</span> <span class="k">$qty</span> = <span class="v">1</span>): <span class="k">float</span> {
+  <span class="k">return</span> <span class="k">$harga</span> * <span class="k">$qty</span>;
+}
+<span class="f">echo</span> <span class="f">total</span>(qty: <span class="v">3</span>, harga: <span class="v">10000</span>); <span class="c">// named args</span>
+
+<span class="c">// Arrow function (PHP 7.4+) — auto-capture</span>
+<span class="k">$pajak</span> = <span class="v">0.1</span>;
+<span class="k">$hitung</span> = <span class="k">fn</span>(<span class="k">$n</span>) => <span class="k">$n</span> + <span class="k">$n</span> * <span class="k">$pajak</span>;
+<span class="f">echo</span> <span class="k">$hitung</span>(<span class="v">100000</span>);
+
+<span class="c">// Closure klasik (butuh 'use')</span>
+<span class="k">$f</span> = <span class="k">function</span>(<span class="k">$n</span>) <span class="k">use</span> (<span class="k">$pajak</span>) { <span class="k">return</span> <span class="k">$n</span>*<span class="k">$pajak</span>; };`},
+  {t:"Superglobals & Request",b:`Inti web PHP: data masuk lewat superglobal. Di Laravel ini dibungkus object <code class="inl">Request</code>.`,code:`<span class="c">// $_GET  ?nama=andi</span>
+<span class="k">$nama</span> = <span class="k">$_GET</span>[<span class="s">"nama"</span>] ?? <span class="s">"tamu"</span>;
+
+<span class="c">// $_POST  (form submit)</span>
+<span class="k">$email</span> = <span class="k">$_POST</span>[<span class="s">"email"</span>] ?? null;
+
+<span class="c">// Lainnya</span>
+<span class="k">$_REQUEST</span>  <span class="c">// gabungan GET+POST+COOKIE</span>
+<span class="k">$_SERVER</span>[<span class="s">"REQUEST_METHOD"</span>]  <span class="c">// GET/POST</span>
+<span class="k">$_SESSION</span>[<span class="s">"user_id"</span>]         <span class="c">// session</span>
+<span class="k">$_FILES</span>[<span class="s">"upload"</span>]            <span class="c">// file upload</span>
+
+<span class="c">// JSON body (REST API)</span>
+<span class="k">$data</span> = <span class="f">json_decode</span>(<span class="f">file_get_contents</span>(<span class="s">"php://input"</span>), <span class="k">true</span>);`},
+];
+
+/* ============ DATA: OOP LESSONS ============ */
+const OOP_LESSONS=[
+  {t:"Class, Visibility & Constructor Promotion",b:`PHP 8 punya <b>constructor property promotion</b> — deklarasi + assign dalam satu baris.`,code:`<span class="k">class</span> <span class="f">User</span> {
+  <span class="c">// Cara klasik:</span>
+  <span class="k">private</span> <span class="k">string</span> <span class="k">$name</span>;
+  <span class="k">public function</span> <span class="f">__construct</span>(<span class="k">string</span> <span class="k">$name</span>) {
+    <span class="k">$this</span>->name = <span class="k">$name</span>;
+  }
+}
+
+<span class="c">// PHP 8: constructor promotion (ringkas)</span>
+<span class="k">class</span> <span class="f">User</span> {
+  <span class="k">public function</span> <span class="f">__construct</span>(
+    <span class="k">private</span> <span class="k">string</span> <span class="k">$name</span>,
+    <span class="k">public</span> <span class="k">readonly</span> <span class="k">int</span> <span class="k">$id</span> = <span class="v">0</span>,
+  ) {}
+
+  <span class="k">public function</span> <span class="f">greet</span>(): <span class="k">string</span> {
+    <span class="k">return</span> <span class="s">"Hi, {</span><span class="k">$this</span><span class="s">->name}"</span>;
+  }
+}
+<span class="k">$u</span> = <span class="k">new</span> <span class="f">User</span>(<span class="s">"Andi"</span>, <span class="v">1</span>);
+<span class="f">echo</span> <span class="k">$u</span>->greet();`},
+  {t:"Interface, Abstract & Trait",b:`Interface = kontrak. Trait = reusable method (mengatasi single-inheritance).`,code:`<span class="k">interface</span> <span class="f">Payable</span> {
+  <span class="k">public function</span> <span class="f">pay</span>(<span class="k">float</span> <span class="k">$amount</span>): <span class="k">bool</span>;
+}
+
+<span class="k">abstract class</span> <span class="f">Gateway</span> {
+  <span class="k">abstract public function</span> <span class="f">name</span>(): <span class="k">string</span>;
+  <span class="k">public function</span> <span class="f">log</span>(<span class="k">$m</span>) { <span class="f">echo</span> <span class="k">$m</span>; }
+}
+
+<span class="k">trait</span> <span class="f">HasTimestamp</span> {
+  <span class="k">public function</span> <span class="f">now</span>() { <span class="k">return</span> <span class="f">time</span>(); }
+}
+
+<span class="k">class</span> <span class="f">Xendit</span> <span class="k">extends</span> <span class="f">Gateway</span> <span class="k">implements</span> <span class="f">Payable</span> {
+  <span class="k">use</span> <span class="f">HasTimestamp</span>;
+  <span class="k">public function</span> <span class="f">name</span>(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Xendit"</span>; }
+  <span class="k">public function</span> <span class="f">pay</span>(<span class="k">float</span> <span class="k">$a</span>): <span class="k">bool</span> { <span class="k">return</span> <span class="k">true</span>; }
+}`},
+  {t:"Enum, Union & Nullsafe (PHP 8.1)",b:`Enum bawaan, union types, dan operator nullsafe <code class="inl">?-></code> bikin kode lebih aman.`,code:`<span class="k">enum</span> <span class="f">Status</span>: <span class="k">string</span> {
+  <span class="k">case</span> Active   = <span class="s">"active"</span>;
+  <span class="k">case</span> Inactive = <span class="s">"inactive"</span>;
+
+  <span class="k">public function</span> <span class="f">label</span>(): <span class="k">string</span> {
+    <span class="k">return</span> <span class="k">match</span>(<span class="k">$this</span>) {
+      <span class="f">Status</span>::Active   => <span class="s">"Aktif"</span>,
+      <span class="f">Status</span>::Inactive => <span class="s">"Nonaktif"</span>,
+    };
+  }
+}
+<span class="f">echo</span> <span class="f">Status</span>::Active->label();   <span class="c">// Aktif</span>
+
+<span class="c">// Union type: int ATAU string</span>
+<span class="k">function</span> <span class="f">id</span>(<span class="k">int</span>|<span class="k">string</span> <span class="k">$id</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"#</span><span class="k">$id</span><span class="s">"</span>; }
+
+<span class="c">// Nullsafe: tidak error walau $user null</span>
+<span class="k">$kota</span> = <span class="k">$user</span>?->address?->city;`},
+  {t:"Namespace & Autoloading (Composer)",b:`Composer = npm-nya PHP. PSR-4 autoload memetakan namespace ke folder.`,code:`<span class="c">// app/Services/PaymentService.php</span>
+<span class="k">namespace</span> <span class="f">App\\Services</span>;
+
+<span class="k">use</span> <span class="f">App\\Models\\User</span>;
+<span class="k">use</span> <span class="f">Carbon\\Carbon</span>;
+
+<span class="k">class</span> <span class="f">PaymentService</span> {
+  <span class="k">public function</span> <span class="f">run</span>(<span class="f">User</span> <span class="k">$u</span>) {}
+}
+
+<span class="c">// composer.json — PSR-4 mapping</span>
+<span class="s">"autoload"</span>: {
+  <span class="s">"psr-4"</span>: { <span class="s">"App\\\\"</span>: <span class="s">"app/"</span> }
+}
+
+<span class="c">// CLI</span>
+<span class="c">$ composer require guzzlehttp/guzzle</span>
+<span class="c">$ composer install   # baca composer.lock</span>
+<span class="c">$ composer dump-autoload</span>`},
+];
+
+/* ============ DATA: LARAVEL ============ */
+const LARAVEL=[
+  {t:"Routing & Controller",b:`Route mengarahkan URL ke controller. Resource controller = 7 RESTful route sekaligus.`,code:`<span class="c">// routes/web.php</span>
+<span class="k">use</span> <span class="f">App\\Http\\Controllers\\PostController</span>;
+
+<span class="f">Route</span>::get(<span class="s">'/posts'</span>, [<span class="f">PostController</span>::<span class="k">class</span>, <span class="s">'index'</span>]);
+<span class="f">Route</span>::get(<span class="s">'/posts/{id}'</span>, [<span class="f">PostController</span>::<span class="k">class</span>, <span class="s">'show'</span>]);
+<span class="f">Route</span>::post(<span class="s">'/posts'</span>, [<span class="f">PostController</span>::<span class="k">class</span>, <span class="s">'store'</span>]);
+
+<span class="c">// 7 route RESTful sekaligus:</span>
+<span class="f">Route</span>::resource(<span class="s">'posts'</span>, <span class="f">PostController</span>::<span class="k">class</span>);
+
+<span class="c">// app/Http/Controllers/PostController.php</span>
+<span class="k">class</span> <span class="f">PostController</span> <span class="k">extends</span> <span class="f">Controller</span> {
+  <span class="k">public function</span> <span class="f">index</span>() {
+    <span class="k">return</span> <span class="f">Post</span>::latest()->paginate(<span class="v">10</span>);
+  }
+  <span class="k">public function</span> <span class="f">show</span>(<span class="f">Post</span> <span class="k">$post</span>) { <span class="k">return</span> <span class="k">$post</span>; }
+}`},
+  {t:"Eloquent ORM & Relationships",b:`Eloquent = ActiveRecord ORM. Tiap model = satu tabel. Relasi didefinisikan sebagai method.`,code:`<span class="c">// app/Models/Post.php</span>
+<span class="k">class</span> <span class="f">Post</span> <span class="k">extends</span> <span class="f">Model</span> {
+  <span class="k">protected</span> <span class="k">$fillable</span> = [<span class="s">'title'</span>, <span class="s">'body'</span>, <span class="s">'user_id'</span>];
+
+  <span class="k">public function</span> <span class="f">user</span>() {        <span class="c">// belongsTo</span>
+    <span class="k">return</span> <span class="k">$this</span>->belongsTo(<span class="f">User</span>::<span class="k">class</span>);
+  }
+  <span class="k">public function</span> <span class="f">comments</span>() {    <span class="c">// hasMany</span>
+    <span class="k">return</span> <span class="k">$this</span>->hasMany(<span class="f">Comment</span>::<span class="k">class</span>);
+  }
+}
+
+<span class="c">// Query — fluent & ekspresif</span>
+<span class="f">Post</span>::where(<span class="s">'published'</span>, <span class="k">true</span>)
+    ->with(<span class="s">'user'</span>)          <span class="c">// eager load (hindari N+1)</span>
+    ->orderBy(<span class="s">'created_at'</span>, <span class="s">'desc'</span>)
+    ->get();
+
+<span class="f">Post</span>::find(<span class="v">1</span>);
+<span class="f">Post</span>::create([<span class="s">'title'</span> => <span class="s">'Hi'</span>, <span class="s">'body'</span> => <span class="s">'...'</span>]);
+<span class="k">$post</span>->update([<span class="s">'title'</span> => <span class="s">'Edit'</span>]);`},
+  {t:"Migrations & Schema",b:`Migration = version control untuk database. Jalankan dengan <code class="inl">php artisan migrate</code>.`,code:`<span class="c">// database/migrations/xxxx_create_posts_table.php</span>
+<span class="k">public function</span> <span class="f">up</span>(): <span class="k">void</span> {
+  <span class="f">Schema</span>::create(<span class="s">'posts'</span>, <span class="k">function</span> (<span class="f">Blueprint</span> <span class="k">$table</span>) {
+    <span class="k">$table</span>->id();
+    <span class="k">$table</span>->foreignId(<span class="s">'user_id'</span>)->constrained();
+    <span class="k">$table</span>->string(<span class="s">'title'</span>);
+    <span class="k">$table</span>->text(<span class="s">'body'</span>);
+    <span class="k">$table</span>->boolean(<span class="s">'published'</span>)->default(<span class="k">false</span>);
+    <span class="k">$table</span>->timestamps();   <span class="c">// created_at, updated_at</span>
+  });
+}
+
+<span class="c">// CLI</span>
+<span class="c">$ php artisan make:migration create_posts_table</span>
+<span class="c">$ php artisan migrate</span>
+<span class="c">$ php artisan migrate:rollback</span>`},
+  {t:"Validation, Middleware & API",b:`Validasi otomatis lempar 422 + error. Middleware filter request. API resource = JSON transformer.`,code:`<span class="c">// Validation di controller</span>
+<span class="k">public function</span> <span class="f">store</span>(<span class="f">Request</span> <span class="k">$r</span>) {
+  <span class="k">$data</span> = <span class="k">$r</span>->validate([
+    <span class="s">'title'</span> => <span class="s">'required|string|max:255'</span>,
+    <span class="s">'email'</span> => <span class="s">'required|email|unique:users'</span>,
+    <span class="s">'age'</span>   => <span class="s">'nullable|integer|min:18'</span>,
+  ]);
+  <span class="k">return</span> <span class="f">Post</span>::create(<span class="k">$data</span>);   <span class="c">// auto JSON</span>
+}
+
+<span class="c">// routes/api.php — middleware auth</span>
+<span class="f">Route</span>::middleware(<span class="s">'auth:sanctum'</span>)->group(<span class="k">function</span>() {
+  <span class="f">Route</span>::apiResource(<span class="s">'posts'</span>, <span class="f">PostController</span>::<span class="k">class</span>);
+});
+
+<span class="c">// Artisan generators</span>
+<span class="c">$ php artisan make:model Post -mcr   # model+migration+controller</span>
+<span class="c">$ php artisan make:request StorePostRequest</span>
+<span class="c">$ php artisan serve</span>`},
+];
+
+/* ============ DATA: CHEAT ============ */
+const CHEAT=[
+  {t:"PHP ↔ JavaScript/TypeScript",rows:[
+    ["Variabel","<code>$x = 5;</code>","<code>let x = 5;</code>"],
+    ["String concat","<code>$a . $b</code>","<code>a + b</code>"],
+    ["Interpolasi","<code>\"Hi $name\"</code>","<code>`Hi ${name}`</code>"],
+    ["Array/List","<code>[1, 2, 3]</code>","<code>[1, 2, 3]</code>"],
+    ["Map/Object","<code>[\"k\" => \"v\"]</code>","<code>{k: \"v\"}</code>"],
+    ["Arrow fn","<code>fn($x) => $x*2</code>","<code>(x) => x*2</code>"],
+    ["Akses property","<code>$obj->prop</code>","<code>obj.prop</code>"],
+    ["Null coalesce","<code>$a ?? \"def\"</code>","<code>a ?? \"def\"</code>"],
+    ["Spread","<code>[...$a, ...$b]</code>","<code>[...a, ...b]</code>"],
+    ["Package mgr","<code>composer</code>","<code>npm</code>"],
+  ]},
+  {t:"Fungsi Array PHP Wajib Hafal",rows:[
+    ["<code>count($a)</code>","Jumlah elemen"],
+    ["<code>array_map(fn, $a)</code>","Transform tiap elemen"],
+    ["<code>array_filter($a, fn)</code>","Saring elemen"],
+    ["<code>array_reduce($a, fn, init)</code>","Akumulasi jadi 1 nilai"],
+    ["<code>in_array($v, $a)</code>","Cek keberadaan nilai"],
+    ["<code>array_keys / array_values</code>","Ambil keys / values"],
+    ["<code>array_merge($a, $b)</code>","Gabung array"],
+    ["<code>implode(\", \", $a)</code>","Array → string"],
+    ["<code>explode(\",\", $s)</code>","String → array"],
+    ["<code>sort / usort / ksort</code>","Urutkan"],
+    ["<code>array_column($a, 'name')</code>","Ambil 1 kolom dari array of array"],
+  ]},
+  {t:"Operator Penting (PHP 8)",rows:[
+    ["<code>===</code> / <code>==</code>","Strict (tipe+nilai) / loose"],
+    ["<code>??</code>","Null coalescing"],
+    ["<code>??=</code>","Null coalescing assign"],
+    ["<code>?:</code>","Elvis (ternary pendek)"],
+    ["<code>?-></code>","Nullsafe call"],
+    ["<code>...</code>","Spread / variadic"],
+    ["<code>=></code>","Key-value & arrow fn"],
+    ["<code>-></code>","Akses member object"],
+    ["<code>::</code>","Static / const / enum case"],
+    ["<code><=></code>","Spaceship (untuk usort)"],
+  ]},
+  {t:"Artisan Commands Esensial",rows:[
+    ["<code>php artisan serve</code>","Jalankan dev server"],
+    ["<code>php artisan make:model Post -mcr</code>","Model + migration + controller"],
+    ["<code>php artisan migrate</code>","Jalankan migrasi DB"],
+    ["<code>php artisan migrate:fresh --seed</code>","Reset DB + seed"],
+    ["<code>php artisan route:list</code>","Lihat semua route"],
+    ["<code>php artisan tinker</code>","REPL interaktif"],
+    ["<code>php artisan make:migration ...</code>","Buat migrasi baru"],
+    ["<code>php artisan db:seed</code>","Jalankan seeder"],
+  ]},
+  {t:"Aturan Validasi Laravel Umum",rows:[
+    ["<code>required</code>","Wajib ada"],
+    ["<code>nullable</code>","Boleh null"],
+    ["<code>string / integer / boolean</code>","Tipe data"],
+    ["<code>email</code>","Format email valid"],
+    ["<code>unique:users,email</code>","Unik di tabel"],
+    ["<code>exists:posts,id</code>","Harus ada di tabel"],
+    ["<code>min:8 / max:255</code>","Panjang/nilai"],
+    ["<code>confirmed</code>","Cocok field _confirmation"],
+    ["<code>in:a,b,c</code>","Salah satu dari daftar"],
+  ]},
+];
+
+/* ============ DATA: QUIZ ============ */
+const QUIZ=[
+  {topic:"PHP",q:"Operator apa untuk menggabungkan dua string di PHP?",o:["+",".","&","++"],a:1,e:"PHP pakai titik (.) untuk concatenation, bukan + seperti JS."},
+  {topic:"PHP",q:"Apa output dari <b>var_dump(0 == \"a\")</b> di PHP 8?",o:["true","false","error","null"],a:1,e:"Sejak PHP 8, perbandingan angka dengan string non-numeric menghasilkan false (sebelumnya true)."},
+  {topic:"PHP",q:"Cara mendeklarasikan array asosiatif yang benar:",o:["[\"a\": 1]","{\"a\" => 1}","[\"a\" => 1]","array(a: 1)"],a:2,e:"Array asosiatif PHP: [\"key\" => value]. Tanda => memisahkan key dan value."},
+  {topic:"PHP",q:"Operator <b>??</b> berfungsi untuk:",o:["Boolean OR","Null coalescing","Bitwise","Spaceship"],a:1,e:"?? mengembalikan operand kiri jika ada & bukan null, jika tidak operand kanan."},
+  {topic:"PHP",q:"Apa output: <b>echo 10 <=> 20;</b>",o:["1","0","-1","true"],a:2,e:"Spaceship <=> mengembalikan -1 (kiri<kanan), 0 (sama), 1 (kiri>kanan). 10<20 → -1."},
+  {topic:"PHP",q:"Fungsi untuk mengubah array jadi string dengan pemisah:",o:["explode()","join_array()","implode()","array_join()"],a:2,e:"implode(glue, array) → string. Kebalikannya explode(delimiter, string) → array."},
+  {topic:"PHP",q:"Arrow function <b>fn($x) => $x * 2</b> diperkenalkan di:",o:["PHP 5.6","PHP 7.0","PHP 7.4","PHP 8.1"],a:2,e:"Arrow functions ada sejak PHP 7.4, dengan auto-capture variabel dari scope parent."},
+  {topic:"PHP",q:"Visibility default sebuah property class jika tidak ditulis:",o:["private","protected","public","static"],a:2,e:"Tanpa modifier, property/method bersifat public secara default."},
+  {topic:"OOP",q:"Keyword untuk mengakses property dalam class yang sama:",o:["self","$this","static","parent"],a:1,e:"$this merujuk ke instance saat ini. self:: dan static:: untuk konteks static."},
+  {topic:"OOP",q:"Apa fungsi <b>trait</b> di PHP?",o:["Membuat interface","Reuse method tanpa inheritance","Mendefinisikan konstanta","Membuat enum"],a:1,e:"Trait memungkinkan reuse method di banyak class, mengatasi keterbatasan single inheritance."},
+  {topic:"OOP",q:"Constructor property promotion (PHP 8) berguna untuk:",o:["Mempercepat eksekusi","Deklarasi+assign property ringkas","Enkripsi property","Auto-validation"],a:1,e:"Promotion menulis deklarasi property langsung di parameter constructor — lebih ringkas."},
+  {topic:"OOP",q:"Operator nullsafe <b>?-></b> akan:",o:["Throw jika null","Return null jika objek null","Convert ke string","Skip method"],a:1,e:"?-> mengembalikan null jika objek di kiri null, tanpa error — menghindari pengecekan bertingkat."},
+  {topic:"OOP",q:"Keyword agar property tidak bisa diubah setelah inisialisasi:",o:["const","final","readonly","static"],a:2,e:"readonly (PHP 8.1) membuat property hanya bisa di-set sekali (biasanya di constructor)."},
+  {topic:"Laravel",q:"Perintah Artisan untuk menjalankan migrasi database:",o:["php artisan db:run","php artisan migrate","php artisan schema:up","php artisan make:db"],a:1,e:"php artisan migrate menjalankan semua migrasi yang belum dijalankan."},
+  {topic:"Laravel",q:"ORM bawaan Laravel bernama:",o:["Doctrine","Eloquent","Hibernate","Prisma"],a:1,e:"Eloquent adalah ActiveRecord ORM bawaan Laravel."},
+  {topic:"Laravel",q:"Relasi 'satu post punya banyak comment' didefinisikan dengan:",o:["belongsTo","hasOne","hasMany","belongsToMany"],a:2,e:"hasMany untuk relasi one-to-many (post → comments). Kebalikannya belongsTo."},
+  {topic:"Laravel",q:"<b>Route::resource('posts', ...)</b> membuat berapa route?",o:["3","5","7","10"],a:2,e:"Resource controller membuat 7 route: index, create, store, show, edit, update, destroy."},
+  {topic:"Laravel",q:"Untuk menghindari masalah N+1 query, gunakan:",o:["->cache()","->with()","->lazy()","->raw()"],a:1,e:"Eager loading dengan ->with('relasi') memuat relasi dalam 1 query tambahan, bukan N query."},
+  {topic:"Laravel",q:"Property <b>$fillable</b> pada model berfungsi untuk:",o:["Caching","Mass assignment protection","Validasi","Routing"],a:1,e:"$fillable menentukan kolom mana yang boleh diisi via mass-assignment (create/update array)."},
+  {topic:"Laravel",q:"Validasi <b>$request->validate([...])</b> yang gagal akan:",o:["Return null","Throw 422 + redirect/JSON error","Lanjut diam-diam","Hapus data"],a:1,e:"Validasi gagal otomatis melempar ValidationException → 422 (JSON) atau redirect back dengan errors."},
+];
+
+/* ============ DATA: LATIHAN ============ */
+const LATIHAN=[
+  {title:"FizzBuzz",diff:"easy",
+   prompt:"Cetak angka 1–15. Kelipatan 3 → 'Fizz', kelipatan 5 → 'Buzz', kelipatan keduanya → 'FizzBuzz'. Satu per baris.",
+   stub:`<?php\nfor ($i = 1; $i <= 15; $i++) {\n    // tulis logikamu di sini\n    \n}`,
+   expected:"1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+   hint:"Pakai operator modulo %. Cek $i % 15 == 0 dulu (atau $i%3==0 && $i%5==0).",
+   solution:`<?php\nfor ($i = 1; $i <= 15; $i++) {\n    if ($i % 15 == 0) echo "FizzBuzz\\n";\n    elseif ($i % 3 == 0) echo "Fizz\\n";\n    elseif ($i % 5 == 0) echo "Buzz\\n";\n    else echo "$i\\n";\n}`},
+  {title:"Sum of Array",diff:"easy",
+   prompt:"Diberikan array [4, 8, 15, 16, 23, 42], cetak jumlah totalnya (echo angka saja).",
+   stub:`<?php\n$nums = [4, 8, 15, 16, 23, 42];\n// cetak total\n`,
+   expected:"108",
+   hint:"Gunakan fungsi built-in array_sum().",
+   solution:`<?php\n$nums = [4, 8, 15, 16, 23, 42];\necho array_sum($nums);`},
+  {title:"Count Vowels",diff:"easy",
+   prompt:"Hitung jumlah huruf vokal (a,i,u,e,o) dalam string 'laravel developer'. Cetak angkanya.",
+   stub:`<?php\n$s = "laravel developer";\n// hitung vokal\n`,
+   expected:"7",
+   hint:"Loop tiap karakter, cek in_array(strtolower($c), ['a','i','u','e','o']).",
+   solution:`<?php\n$s = "laravel developer";\n$count = 0;\nforeach (str_split($s) as $c) {\n    if (in_array($c, ['a','i','u','e','o'])) $count++;\n}\necho $count;`},
+  {title:"Filter Even & Double",diff:"med",
+   prompt:"Dari [1,2,3,4,5,6,7,8], ambil angka genap lalu kalikan 2. Cetak hasilnya dipisah koma+spasi (contoh: '4, 8, 12, 16').",
+   stub:`<?php\n$nums = [1,2,3,4,5,6,7,8];\n// filter genap, kali 2, implode\n`,
+   expected:"4, 8, 12, 16",
+   hint:"array_filter untuk genap, array_map untuk kali 2, implode untuk gabung.",
+   solution:`<?php\n$nums = [1,2,3,4,5,6,7,8];\n$even = array_filter($nums, fn($n) => $n % 2 == 0);\n$doubled = array_map(fn($n) => $n * 2, $even);\necho implode(", ", $doubled);`},
+  {title:"Word Frequency",diff:"med",
+   prompt:"Dari 'php php laravel php laravel node', cetak kata yang paling sering muncul (jawaban: 'php').",
+   stub:`<?php\n$text = "php php laravel php laravel node";\n// cari kata terbanyak\n`,
+   expected:"php",
+   hint:"explode jadi array, array_count_values untuk hitung, arsort, lalu array_key_first.",
+   solution:`<?php\n$text = "php php laravel php laravel node";\n$words = explode(" ", $text);\n$freq = array_count_values($words);\narsort($freq);\necho array_key_first($freq);`},
+  {title:"Group By First Letter",diff:"hard",
+   prompt:"Dari ['apel','anggur','mangga','melon','jeruk'], kelompokkan per huruf awal. Cetak format: 'a:apel,anggur | j:jeruk | m:mangga,melon' (urut huruf, urut sesuai kemunculan).",
+   stub:`<?php\n$buah = ['apel','anggur','mangga','melon','jeruk'];\n// grup per huruf awal\n`,
+   expected:"a:apel,anggur | j:jeruk | m:mangga,melon",
+   hint:"Loop, $groups[$huruf][] = $item. ksort($groups). Map tiap grup jadi 'huruf:item1,item2', lalu implode(' | ').",
+   solution:`<?php\n$buah = ['apel','anggur','mangga','melon','jeruk'];\n$groups = [];\nforeach ($buah as $b) {\n    $groups[$b[0]][] = $b;\n}\nksort($groups);\n$parts = [];\nforeach ($groups as $k => $items) {\n    $parts[] = "$k:" . implode(",", $items);\n}\necho implode(" | ", $parts);`},
+];
+
+/* ============ STATE ============ */
+const KEY='mindflex-php-bootcamp-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{}');
+state.quiz=state.quiz||{}; state.lat=state.lat||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ============ TABS ============ */
+document.getElementById('tabrow').addEventListener('click',e=>{
+  const b=e.target.closest('.tab'); if(!b)return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById(b.dataset.v).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ============ RENDER: ROADMAP ============ */
+function renderRoadmap(){
+  document.getElementById('roadmapHost').innerHTML=ROADMAP.map(d=>`
+    <div class="day">
+      <div class="meta">${d.d}</div>
+      <h4>${d.t}</h4>
+      <ul>${d.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+/* ============ RENDER: LESSONS ============ */
+function lessonCard(l){
+  return `<div class="card"><h3>${l.t}</h3><p style="color:var(--muted);font-size:14px;margin-bottom:4px">${l.b}</p><pre>${l.code}</pre></div>`;
+}
+function renderLessons(){
+  document.getElementById('phpHost').innerHTML=PHP_LESSONS.map(lessonCard).join('');
+  document.getElementById('oopHost').innerHTML=OOP_LESSONS.map(lessonCard).join('');
+  document.getElementById('larHost').innerHTML=LARAVEL.map(lessonCard).join('');
+}
+
+/* ============ RENDER: CHEAT ============ */
+function renderCheat(){
+  document.getElementById('cheatHost').innerHTML=CHEAT.map(c=>{
+    const head=c.rows[0].length===3
+      ? `<tr><th>Konsep</th><th>PHP</th><th>JS/TS</th></tr>`
+      : `<tr><th>Item</th><th>Keterangan</th></tr>`;
+    const body=c.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+    return `<div class="card"><h3>${c.t}</h3><table>${head}${body}</table></div>`;
+  }).join('');
+}
+
+/* ============ RENDER: QUIZ ============ */
+let quizFilter='Semua';
+function buildQuizFilters(){
+  const topics=['Semua',...new Set(QUIZ.map(q=>q.topic))];
+  document.getElementById('quizFilters').innerHTML=topics.map(t=>
+    `<button class="fbtn${t===quizFilter?' on':''}" data-t="${t}">${t}</button>`).join('');
+}
+document.getElementById('quizFilters').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn'); if(!b)return;
+  quizFilter=b.dataset.t; buildQuizFilters(); renderQuiz();
+});
+function renderQuiz(){
+  const host=document.getElementById('quizHost');
+  const list=QUIZ.map((q,i)=>({q,i})).filter(({q})=>quizFilter==='Semua'||q.topic===quizFilter);
+  host.innerHTML=list.map(({q,i})=>{
+    const done=state.quiz[i];
+    return `<div class="q" data-i="${i}">
+      <span class="pill ${q.topic==='Laravel'?'lar':'php'}">${q.topic}</span>
+      <div class="stem" style="margin-top:8px">${i+1}. ${q.q}</div>
+      ${q.o.map((o,oi)=>`<button class="opt" data-o="${oi}"${done!==undefined?' disabled':''}>${String.fromCharCode(65+oi)}. ${esc(o)}</button>`).join('')}
+      <div class="expl${done!==undefined?' show':''}">💡 ${q.e}</div>
+    </div>`;
+  }).join('');
+  // restore answered state
+  list.forEach(({q,i})=>{
+    if(state.quiz[i]!==undefined){
+      const card=host.querySelector(`.q[data-i="${i}"]`);
+      card.querySelectorAll('.opt').forEach((opt,oi)=>{
+        if(oi===q.a)opt.classList.add('correct');
+        else if(oi===state.quiz[i])opt.classList.add('wrong');
+      });
+    }
+  });
+  updateScore();
+}
+document.getElementById('quizHost').addEventListener('click',e=>{
+  const opt=e.target.closest('.opt'); if(!opt||opt.disabled)return;
+  const card=opt.closest('.q'); const i=+card.dataset.i; const chosen=+opt.dataset.o;
+  state.quiz[i]=chosen; save();
+  const q=QUIZ[i];
+  card.querySelectorAll('.opt').forEach((o,oi)=>{
+    o.disabled=true;
+    if(oi===q.a)o.classList.add('correct');
+    else if(oi===chosen)o.classList.add('wrong');
+  });
+  card.querySelector('.expl').classList.add('show');
+  updateScore(); updateProgress();
+});
+function updateScore(){
+  let correct=0,total=0;
+  Object.keys(state.quiz).forEach(i=>{total++;if(state.quiz[i]===QUIZ[i].a)correct++;});
+  document.getElementById('quizScore').textContent=`${correct} / ${total}`;
+}
+document.getElementById('quizReset').onclick=()=>{state.quiz={};save();renderQuiz();updateProgress();};
+
+/* ============ PROGRESS ============ */
+function updateProgress(){
+  const totalQ=QUIZ.length, totalL=LATIHAN.length;
+  const doneQ=Object.keys(state.quiz).length;
+  const doneL=Object.values(state.lat).filter(v=>v==='pass').length;
+  const pct=Math.round(((doneQ+doneL)/(totalQ+totalL))*100);
+  document.getElementById('progBar').style.width=pct+'%';
+  document.getElementById('progTxt').textContent=pct+'%';
+}
+
+/* ============ TAB INDENT ============ */
+function enableTab(ta){
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){
+      e.preventDefault();
+      const s=ta.selectionStart,en=ta.selectionEnd;
+      ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(en);
+      ta.selectionStart=ta.selectionEnd=s+4;
+    }
+  });
+}
+
+/* ============ PHP-WASM RUNTIME ============ */
+let _php=null,_phpLoading=null;
+async function loadPHP(onmsg){
+  if(_php)return _php;
+  if(_phpLoading)return _phpLoading;
+  onmsg&&onmsg('memuat runtime PHP (sekali, ±butuh internet)…');
+  _phpLoading=(async()=>{
+    const {PhpWeb}=await import('https://cdn.jsdelivr.net/npm/php-wasm/PhpWeb.mjs');
+    const php=new PhpWeb();
+    // tunggu siap
+    await new Promise(res=>{
+      let done=false;
+      const ready=()=>{if(!done){done=true;res();}};
+      php.addEventListener('ready',ready);
+      setTimeout(ready,4000); // fallback
+    });
+    _php=php;return php;
+  })();
+  return _phpLoading;
+}
+async function runPHP(code,onmsg){
+  const php=await loadPHP(onmsg);
+  let out='';
+  const dec=d=>{
+    if(d==null)return '';
+    if(typeof d==='string')return d;
+    if(typeof d==='number')return String.fromCharCode(d);
+    if(Array.isArray(d))return d.map(dec).join('');
+    if(d.length!==undefined){try{return new TextDecoder().decode(new Uint8Array(d));}catch(e){return Array.from(d).map(dec).join('');}}
+    return String(d);
+  };
+  const onOut=e=>{out+=dec(e.detail);};
+  const onErr=e=>{out+=dec(e.detail);};
+  php.addEventListener('output',onOut);
+  php.addEventListener('error',onErr);
+  let src=code.trim();
+  if(!src.includes('<?php'))src='<?php\n'+src;
+  try{ await php.run(src); }
+  finally{
+    php.removeEventListener('output',onOut);
+    php.removeEventListener('error',onErr);
+  }
+  return out;
+}
+
+/* ============ LIVE EDITOR ============ */
+function initLive(){
+  const ed=document.getElementById('liveEditor'),con=document.getElementById('liveConsole'),st=document.getElementById('liveStatus');
+  enableTab(ed);
+  async function run(){
+    con.className='console show';con.innerHTML='<span class="runspin"></span>menjalankan…';st.textContent='';
+    try{
+      const out=await runPHP(ed.value,m=>{con.innerHTML='<span class="runspin"></span>'+m;});
+      con.className='console show';con.textContent=out||'(selesai — tidak ada output. Gunakan echo/print_r)';st.textContent='✅ selesai';
+    }catch(e){
+      con.className='console show fail';con.innerHTML='<span class="bad">Error: '+esc(String(e.message||e))+'</span><br><span style="color:var(--muted)">Jika gagal load, cek koneksi internet & pakai Chrome.</span>';st.textContent='⚠️ error';
+    }
+  }
+  document.getElementById('liveRun').onclick=run;
+  document.getElementById('liveClear').onclick=()=>{con.classList.remove('show');con.textContent='';st.textContent='';};
+  ed.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();}});
+}
+
+/* ============ LATIHAN ============ */
+function renderLatihan(){
+  const host=document.getElementById('latihanHost');
+  host.innerHTML=LATIHAN.map((l,i)=>`
+    <div class="card chal" data-i="${i}">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+        <h3 style="margin:0">${i+1}. ${l.title}</h3>
+        <span class="pill ${l.diff}">${l.diff}</span>
+        ${state.lat[i]==='pass'?'<span class="pill easy">✓ lulus</span>':''}
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:10px">${l.prompt}</p>
+      <textarea class="editor" data-ed spellcheck="false">${esc(l.stub)}</textarea>
+      <div class="btnrow">
+        <button class="btn run" data-act="run">▶ Run Test</button>
+        <button class="btn" data-act="hint">💡 Hint</button>
+        <button class="btn" data-act="sol">👁 Solusi</button>
+        <button class="btn" data-act="reset">↺ Reset</button>
+      </div>
+      <div class="console" data-con></div>
+    </div>`).join('');
+}
+document.getElementById('latihanHost').addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-act]'); if(!btn)return;
+  const card=btn.closest('.chal'); const i=+card.dataset.i; const l=LATIHAN[i];
+  const ed=card.querySelector('[data-ed]'); const con=card.querySelector('[data-con]');
+  const act=btn.dataset.act;
+  if(act==='hint'){con.className='console show';con.innerHTML='💡 <b>Hint:</b> '+esc(l.hint);return;}
+  if(act==='sol'){con.className='console show';con.textContent=l.solution;return;}
+  if(act==='reset'){ed.value=l.stub;con.classList.remove('show');con.textContent='';return;}
+  if(act==='run'){
+    con.className='console show';con.innerHTML='<span class="runspin"></span>menjalankan test…';
+    try{
+      const out=await runPHP(ed.value,m=>{con.innerHTML='<span class="runspin"></span>'+m;});
+      const got=out.replace(/\s+$/,''); const exp=l.expected.replace(/\s+$/,'');
+      if(got===exp){
+        con.className='console show pass';
+        con.innerHTML=`<span class="ok">🎉 LULUS!</span>\n\nOutput:\n${esc(got)}`;
+        state.lat[i]='pass';save();
+        const head=card.querySelector('div');
+        if(head&&!/lulus/.test(head.textContent)) head.insertAdjacentHTML('beforeend','<span class="pill easy">✓ lulus</span>');
+        updateProgress();
+      }else{
+        con.className='console show fail';
+        con.innerHTML=`<span class="bad">❌ BELUM SESUAI</span>\n\n<b>Dapat:</b>\n${esc(got||'(kosong)')}\n\n<b>Harusnya:</b>\n${esc(exp)}`;
+        state.lat[i]='fail';save();
+      }
+    }catch(err){
+      con.className='console show fail';
+      con.innerHTML='<span class="bad">Error PHP: '+esc(String(err.message||err))+'</span>';
+    }
+  }
+});
+
+/* ============ TAB INDENT for latihan editors (delegated on focus) ============ */
+document.getElementById('latihanHost').addEventListener('focusin',e=>{
+  if(e.target.matches('[data-ed]')&&!e.target._tab){e.target._tab=true;enableTab(e.target);}
+});
+
+/* ============ INIT ============ */
+renderRoadmap();renderLessons();renderCheat();
+buildQuizFilters();renderQuiz();renderLatihan();initLive();updateProgress();
+</script>
+</body>
+</html>
