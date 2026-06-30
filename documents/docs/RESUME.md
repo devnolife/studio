@@ -73,7 +73,9 @@ Independent full-stack engineer who has shipped **200+ real projects** across we
 
 ## Education
 
-**Informatics / Engineering** — Universitas Muhammadiyah Makassar
+**M.Sc. in Informatics Engineering (S2)** — Universitas Hasanuddin (UNHAS), Makassar — *in progress*
+**B.Eng. in Informatics Engineering (S1)** — Universitas Muhammadiyah Makassar
+— GPA **3.92 / 4.00** · **Best Graduate, Faculty of Engineering**
 
 ---
 

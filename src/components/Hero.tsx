@@ -1,3 +1,10 @@
+const STATS = [
+  { value: "212", label: "Original repos" },
+  { value: "200+", label: "Products shipped" },
+  { value: "16 mo", label: "Longest single build" },
+  { value: "5+ yrs", label: "Building daily" },
+];
+
 export default function Hero() {
   return (
     <header
@@ -71,7 +78,7 @@ export default function Hero() {
           {/* Visual: floating glass composition */}
           <div className="relative h-[420px] md:h-[520px] reveal" data-delay="2">
             {/* Terminal window */}
-            <div className="absolute left-0 top-6 w-[82%] overflow-hidden font-mono border rounded-2xl bg-ink border-white/10 shadow-glow animate-float">
+            <div className="absolute left-0 top-6 w-[82%] overflow-hidden font-mono border rounded-2xl bg-ink border-white/10 shadow-glow">
               <div className="flex items-center gap-1.5 px-4 py-3 border-b border-white/10">
                 <span className="w-3 h-3 rounded-full bg-[#FF5F56]"></span>
                 <span className="w-3 h-3 rounded-full bg-[#FFBD2E]"></span>
@@ -99,7 +106,7 @@ export default function Hero() {
             </div>
 
             {/* Floating rating chip */}
-            <div className="absolute px-4 py-3 right-2 top-2 glass rounded-2xl shadow-soft animate-floatSlow">
+            <div className="absolute px-4 py-3 right-2 top-2 glass rounded-2xl shadow-soft">
               <div className="flex items-center gap-2">
                 <span className="text-amber-500">★★★★★</span>
               </div>
@@ -107,11 +114,29 @@ export default function Hero() {
             </div>
 
             {/* Floating stat chip */}
-            <div className="absolute bottom-0 px-5 py-4 left-6 glass-strong rounded-2xl shadow-glow animate-float">
+            <div className="absolute bottom-0 px-5 py-4 left-6 glass-strong rounded-2xl shadow-glow">
               <p className="text-2xl font-black font-display text-mogoBlue">212</p>
               <p className="text-[10px] font-semibold text-ink/55 tracking-wide">original repos</p>
             </div>
           </div>
+        </div>
+
+        {/* Stats strip */}
+        <div className="grid grid-cols-2 gap-4 mt-20 md:grid-cols-4 reveal">
+          {STATS.map((s, i) => (
+            <div
+              key={s.label}
+              className="px-6 text-center bg-white border py-7 rounded-2xl border-ink/10"
+              {...(i > 0 ? { "data-delay": String(Math.min(i, 4)) } : {})}
+            >
+              <div className="text-3xl font-black md:text-4xl font-display text-mogoBlue">
+                {s.value}
+              </div>
+              <p className="mt-1.5 text-[11px] font-bold tracking-wide uppercase text-ink/55">
+                {s.label}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </header>

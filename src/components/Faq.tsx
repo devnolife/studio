@@ -23,7 +23,7 @@ const faqs = [
 
 export default function Faq() {
   return (
-    <section className="px-6 py-24 sec-light md:py-28">
+    <section id="faq" className="px-6 py-24 sec-light md:py-28">
       <div className="max-w-3xl mx-auto">
         <div className="text-center">
           <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-mogoBlue reveal">
