@@ -27,7 +27,7 @@ VERSI LENGKAP (Profil / Deskripsi Project)
 Halo, saya Andi Agung Dwi Arya — seorang Full-Stack Developer dan
 AI/ML Engineer independen yang berbasis di Makassar, Indonesia.
 
-Selama lebih dari 3 tahun ngoding setiap hari, saya telah membangun
+Selama lebih dari 5 tahun ngoding setiap hari, saya telah membangun
 205 repositori original dan menyelesaikan 200+ proyek nyata yang
 mencakup aplikasi web, SaaS, kecerdasan buatan (AI), serta perkakas
 untuk developer. Kekuatan utama saya ada pada sistem yang kompleks dan
@@ -148,7 +148,7 @@ SHORT ENGLISH VERSION (optional — for international clients)
 ==================================================================
 
 I'm Andi Agung Dwi Arya, an independent Full-Stack Developer and
-AI/ML Engineer based in Makassar, Indonesia. Over 3+ years of daily
+AI/ML Engineer based in Makassar, Indonesia. Over 5+ years of daily
 coding I've authored 205 original repositories (80 TS, 39 JS, 36
 Python) and shipped 200+ real projects across web, AI, and developer
 tooling.
