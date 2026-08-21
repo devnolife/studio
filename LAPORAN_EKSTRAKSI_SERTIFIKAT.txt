@@ -1,0 +1,248 @@
+================================================================================
+LAPORAN EKSTRAKSI DATA SERTIFIKAT
+Nama Penerima: Andi Agung Dwi Arya (devnolife)
+Tanggal Ekstraksi: 2 Agustus 2026
+Tujuan: Pengisian form sertifikasi TechiHire platform
+================================================================================
+
+---
+
+FILE 1: Andi Agung Dwi Arya B_Database_Foundations_–_Bahasa_Indonesia_Award_Of_Completion_on_the_1st_of_February__2026.pdf
+
+  Judul     : Database Foundations – Bahasa Indonesia
+  Penerbit  : Oracle Academy
+  Tanggal   : 1 Februari 2026
+  Cert ID   : TIDAK DITEMUKAN
+  URL       : TIDAK DITEMUKAN
+  
+  Catatan   : PDF dibuat dengan jsPDF. Tidak terdapat nomor sertifikat atau credential ID dalam dokumen. 
+              Oracle Academy biasanya menyimpan credential di platform online terpisah.
+
+DUMP TEKS MENTAH (lengkap):
+---
+Award of Completion
+Database Foundations – Bahasa Indonesia
+Presented to
+Andi Agung Dwi Arya B
+For Satisfactory Completion of All Coursework
+on the 1st of February, 2026
+___________________________________________
+Muhyiddin A M Hayat
+Oracle Academy Instructor
+---
+
+---
+
+FILE 2: Andi Agung Dwi Arya B_Database_Programming_with_SQL_–_English_Certificate_Of_Attendance_on_the_15th_of_December__2025.pdf
+
+  Judul     : Database Programming with SQL – English
+  Penerbit  : Oracle Academy
+  Tanggal   : 15 Desember 2025
+  Cert ID   : TIDAK DITEMUKAN
+  URL       : TIDAK DITEMUKAN
+  
+  Catatan   : PDF dibuat dengan jsPDF. Tidak terdapat nomor sertifikat atau credential ID dalam dokumen.
+
+DUMP TEKS MENTAH (lengkap):
+---
+Certificate of Attendance
+Database Programming with SQL – English
+Presented to
+Andi Agung Dwi Arya B
+on the 15th of December, 2025
+___________________________________________
+Muhyiddin A M Hayat
+Oracle Academy Instructor
+---
+
+---
+
+FILE 3: Andi Agung Dwi Arya Bulu_Artificial_Intelligence_with_Machine_Learning_in_Java_–_English_Award_Of_Completion_on_the_31st_of_August__2024.pdf
+
+  Judul     : Artificial Intelligence with Machine Learning in Java – English
+  Penerbit  : Oracle Academy
+  Tanggal   : 31 Agustus 2024
+  Cert ID   : TIDAK DITEMUKAN
+  URL       : TIDAK DITEMUKAN
+  
+  Catatan   : PDF dibuat dengan jsPDF. Tidak terdapat nomor sertifikat atau credential ID dalam dokumen.
+
+DUMP TEKS MENTAH (lengkap):
+---
+Award of Completion
+Artificial Intelligence with Machine Learning in Java – English
+Presented to
+Andi Agung Dwi Arya Bulu
+For Satisfactory Completion of All Coursework
+on the 31st of August, 2024
+___________________________________________
+Muhyiddin A M Hayat
+Oracle Academy Instructor
+---
+
+---
+
+FILE 4: Andi Agung Dwi Arya Bulu_Java_Foundations_–_English_Award_Of_Completion_on_the_29th_of_February__2024.pdf
+
+  Judul     : Java Foundations – English
+  Penerbit  : Oracle Academy
+  Tanggal   : 29 Februari 2024
+  Cert ID   : TIDAK DITEMUKAN
+  URL       : TIDAK DITEMUKAN
+  
+  Catatan   : PDF dibuat dengan jsPDF. Tidak terdapat nomor sertifikat atau credential ID dalam dokumen.
+
+DUMP TEKS MENTAH (lengkap):
+---
+Award of Completion
+Java Foundations – English
+Presented to
+Andi Agung Dwi Arya Bulu
+For Satisfactory Completion of All Coursework
+on the 29th of February, 2024
+___________________________________________
+Muhyiddin A M Hayat
+Oracle Academy Instructor
+---
+
+---
+
+FILE 5: Andi Agung Serti KA (bimtek).pdf
+
+  Judul     : Sertifikat Bimbingan Teknis Penyiapan Pengajar pada Pelatihan Koding dan Kecerdasan Artifisial
+  Penerbit  : Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen RI)
+  Tanggal   : Terbit: 21 Juni 2025 | Pelatihan: 22-27 Mei 2025
+  Cert ID   : 0533/B/GT.02.00/2025
+  Ref No.   : 0818/B6/GT.02.00/2025
+  URL       : TIDAK DITEMUKAN
+  
+  Catatan   : Sertifikat Pemerintah Indonesia. Nomor sertifikat (Nomor) = 0533/B/GT.02.00/2025
+
+DUMP TEKS MENTAH (1500 karakter pertama):
+---
+KEMENTERIAN PENDIDIKAN DASAR DAN MENENGAH
+DIREKTORAT JENDERAL GURU, TENAGA KEPENDIDIKAN, DAN PENDIDIKAN GURU
+DIREKTORAT GURU PENDIDIKAN MENENGAH DAN PENDIDIKAN KHUSUS
+
+Sertifikat Bimbingan Teknis
+Nomor : 0533/B/GT.02.00/2025
+Ref : 0818/B6/GT.02.00/2025
+Diberikan Kepada:
+ANDI AGUNG DWI ARYA B , S.KOM
+
+Nomor Induk Pegawai :
+Tempat & Tanggal Lahir :
+Jabatan :
+
+telah lulus Bimbingan Teknis penyiapan pengajar pada pelatihan Koding dan Kecerdasan Artifisial
+yang diselenggarakan oleh Direktorat Jenderal Guru, Tenaga Kependidikan, dan Pendidikan Guru
+pada tanggal 22 s.d. 27 Mei 2025 melalui pola 40 Jam Pelajaran moda bauran, dengan hasil:
+
+== Baik ==
+
+Jakarta, 21 Juni 2025
+Direktur Jenderal Guru, Tenaga Kependidikan,
+dan Pendidikan Guru
+
+Prof. Dr. Nunuk Suryani, M.Pd.
+NIP 196611081990032001
+
+Sertifikat ini ditetapkan oleh Direktorat Jenderal Guru dan Tenaga Kependidikan melalui Surat Nomor: 0533/B/GT.02.00/2025
+Disusun oleh Direktorat Guru Pendidikan Menengah dan Pendidikan Khusus, dengan Referensi Teknis: 0818/B6/GT.02.00/2025
+---
+
+---
+
+FILE 6: Andi Agung Serti KA.pdf
+
+  Judul     : Surat Keterangan Pelatihan Koding dan Kecerdasan Artifisial
+  Penerbit  : Lembaga Sertifikasi Profesi Universitas Muhammadiyah Makassar
+  Tanggal   : Terbit: 30 November 2025 | Pelatihan: 7 Juli - 30 November 2025
+  Cert ID   : 176/SK-KKA/LSP-P1/XI/1447H/2025M
+  URL       : TIDAK DITEMUKAN
+  
+  Catatan   : Sertifikat dari LSP (Lembaga Sertifikasi Profesi) Universitas Muhammadiyah Makassar
+
+DUMP TEKS MENTAH (lengkap):
+---
+LEMBAGA SERTIFIKASI PROFESI
+UNIVERSITAS MUHAMMADIYAH MAKASSAR
+Surat Keterangan
+176/SK-KKA/LSP-P1/XI/1447H/2025M
+
+Diberikan Kepada:
+ANDI AGUNG DWI ARYA B , S.KOM
+
+NIP / NUPTK :
+Tempat & Tanggal Lahir :,
+Jabatan :
+
+sebagai pengajar pada Pelatihan Koding dan Kecerdasan Artifisial yang diselenggarakan oleh
+Lembaga Sertifikasi Profesi Universitas Muhammadiyah Makassar pada tanggal 7 Juli 2025 s.d. 30
+November 2025 melalui Pola 180 Jam Pelajaran moda bauran (In-Service Training 1 - On the Job
+Training - In-Service Training 2)
+
+Makassar, 30 November 2025
+Lembaga Sertifikasi Profesi
+Universitas Muhammadiyah Makassar
+
+Dr. Nasrun, S.Pd., M.Pd
+NIDN 0928068103
+---
+
+---
+
+FILE 7: Instructor 1 Year of Service(Agung).pdf
+
+  Judul     : Instructor 1 Year of Service Award
+  Penerbit  : Cisco Networking Academy
+  Tanggal   : 2022
+  Cert ID   : TIDAK DITEMUKAN
+  URL       : TIDAK DITEMUKAN
+  
+  Catatan   : Award dari Cisco Networking Academy. Tidak terdapat nomor sertifikat atau credential ID 
+              dalam dokumen. URL verifikasi tidak tertera di PDF.
+
+DUMP TEKS MENTAH (lengkap):
+---
+This award is presented to
+Andi Agung Dwi Arya B
+for ONE YEAR of active participation and service in
+Cisco Networking Academy.
+Omar Shaban,
+Award date: 2022
+Director of Global Operations
+Cisco Networking Academy
+---
+
+================================================================================
+RINGKASAN HASIL EKSTRAKSI
+================================================================================
+
+✓ Certificate ID Ditemukan   : 2 dari 7 file
+  - FILE 5 (Kemendikdasmen): 0533/B/GT.02.00/2025
+  - FILE 6 (LSP Unismuh):    176/SK-KKA/LSP-P1/XI/1447H/2025M
+
+✗ Certificate ID TIDAK Ditemukan : 5 dari 7 file
+  - FILE 1-4 (Oracle Academy): Sertifikat digital, nomor disimpan di platform online Oracle Academy
+  - FILE 7 (Cisco Academy):    Nomor tidak tertera di dokumen
+
+✗ URL Verifikasi : TIDAK ADA ditemukan di semua 7 file PDF
+
+REKOMENDASI LANGKAH LANJUTAN:
+------
+
+Untuk FILE 1-4 (Oracle Academy):
+  - Login ke Oracle Academy account untuk mendapatkan credential ID
+  - Sertifikat mungkin bisa diverifikasi di https://verify.oracle.com atau platform LMS Oracle
+  
+Untuk FILE 7 (Cisco Networking Academy):
+  - Hubungi Cisco Networking Academy atau login ke My NetAcad untuk mendapatkan nomor credential
+  - URL verifikasi Cisco biasanya di platform Credly atau CiscoLearn
+
+Untuk FILE 5 dan 6:
+  - Nomor sertifikat sudah tersedia
+  - FILE 5 dapat diverifikasi dengan Kemendikdasmen RI
+  - FILE 6 dapat diverifikasi dengan LSP Universitas Muhammadiyah Makassar
+
+================================================================================
